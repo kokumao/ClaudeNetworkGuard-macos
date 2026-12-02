@@ -1,8 +1,12 @@
 name: macOS source and unsigned build
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
+defaults:
+  run:
+    shell: bash
 permissions:
   contents: read
 concurrency:
@@ -34,7 +38,7 @@ jobs:
           node --version >> build/environment.txt
           uname -m >> build/environment.txt
       - name: Test production policy without network access
-        run: node --test Tests/policy.test.cjs
+        run: node --test --test-reporter=tap Tests/policy.test.cjs | tee build/policy.tap
       - name: Generate and validate project structure
         run: |
           python3 scripts/generate_project.py
@@ -42,19 +46,30 @@ jobs:
           plutil -lint ClaudeNetworkGuard.xcodeproj/project.pbxproj
           xcodebuild -list -json -project ClaudeNetworkGuard.xcodeproj > build/xcode-targets.json
       - name: Run actual Swift and JavaScriptCore tests
-        run: swift test --parallel
+        run: swift test --parallel 2>&1 | tee build/swift-test.log
       - name: Compile app and embedded system extension without signing
-        run: >-
-          xcodebuild
-          -project ClaudeNetworkGuard.xcodeproj
-          -scheme ClaudeNetworkGuard
-          -configuration Release
-          -derivedDataPath build/DerivedData
-          CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
-          ARCHS=${{ matrix.arch }}
-          build
+        run: |
+          xcodebuild \
+            -project ClaudeNetworkGuard.xcodeproj \
+            -scheme ClaudeNetworkGuard \
+            -configuration Release \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            ARCHS=${{ matrix.arch }} build 2>&1 | tee build/xcodebuild.log
       - name: Validate built bundle
         run: python3 scripts/validate_bundle.py build/DerivedData/Build/Products/Release/ClaudeNetworkGuard.app
+      - name: Preserve diagnostics even when compilation fails
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: macos-diagnostics-${{ matrix.arch }}
+          path: |
+            build/*.log
+            build/*.tap
+            build/environment.txt
+            build/xcode-targets.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Package unsigned development artifact
         run: |
           ditto -c -k --keepParent build/DerivedData/Build/Products/Release/ClaudeNetworkGuard.app build/ClaudeNetworkGuard-UNSIGNED-${{ matrix.arch }}.zip
