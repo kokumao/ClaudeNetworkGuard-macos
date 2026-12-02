@@ -1,8 +1,9 @@
 """Bounded activation experiment on disposable GitHub-hosted Macs only.
 
 Does not disable SIP/AMFI/Gatekeeper, install profiles, start VPNs or use an
-Apple account. The production provider is unchanged; only the copied host's
-executable is replaced with a noninteractive activation harness.
+Apple account. May temporarily enable system-extension developer mode on an
+already SIP-disabled disposable runner. The production provider is unchanged;
+only the copied host's executable is replaced with an activation harness.
 """
 from __future__ import annotations
 
@@ -56,9 +57,23 @@ def main():
         "architecture": platform.machine(),
     }
     installed = False
+    restore_developer_mode = False
     try:
         report["macOS"] = run("macos", ["sw_vers"])["output"].strip()
         report["sip"] = run("sip", ["csrutil", "status"])["output"].strip()
+        developer_status = run("developer-mode-before", ["sudo", "systemextensionsctl", "developer"])
+        report["extensionDeveloperModeBefore"] = developer_status["output"].strip()
+        if os.environ.get("CNG_ENABLE_EXTENSION_DEVELOPER_MODE") == "1":
+            if report["sip"] != "System Integrity Protection status: disabled.":
+                raise RuntimeError("Refusing developer-mode change unless SIP is already fully disabled")
+            mode = developer_status["output"].strip().lower()
+            if developer_status["exitCode"] != 0 or not ("off" in mode or "disabled" in mode or "on" in mode or "enabled" in mode):
+                raise RuntimeError("Cannot determine original extension developer mode; refusing to change it")
+            was_off = "off" in mode or "disabled" in mode
+            run("developer-mode-enable", ["sudo", "systemextensionsctl", "developer", "on"], required=True)
+            restore_developer_mode = was_off
+            report["systemSecuritySettingsChanged"] = was_off
+            report["extensionDeveloperModeRequested"] = "on"
         run("extensions-before", ["systemextensionsctl", "list"])
         app = ROOT / "build/DerivedData/Build/Products/Release/ClaudeNetworkGuard.app"
         extension = app / "Contents/Library/SystemExtensions" / (EXTENSION_ID + ".systemextension")
@@ -105,6 +120,9 @@ def main():
             run("deactivation-process", [str(executable), "deactivate",
                 str(OUTPUT / "deactivation.json")], timeout=55)
             shutil.rmtree(DESTINATION)
+        if restore_developer_mode:
+            restored = run("developer-mode-restore", ["sudo", "systemextensionsctl", "developer", "off"])
+            report["extensionDeveloperModeRestored"] = restored["exitCode"] == 0
         run("extensions-final", ["systemextensionsctl", "list"])
         run("system-log", ["sudo", "log", "show", "--last", "8m", "--style", "compact",
             "--predicate", '(process == "sysextd" OR process == "taskgated-helper" OR process == "amfid") AND (eventMessage CONTAINS[c] "ClaudeNetworkGuard")'], timeout=60)

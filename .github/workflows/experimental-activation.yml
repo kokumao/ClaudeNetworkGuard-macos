@@ -2,6 +2,13 @@ name: Experimental activation without Apple account
 on:
   push:
     branches: [codex/experimental-activation-probe]
+    paths:
+      - .github/workflows/experimental-activation.yml
+      - scripts/experimental_activation_probe.*
+      - scripts/generate_project.py
+      - scripts/validate_bundle.py
+      - Config/**
+      - Sources/**
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +35,7 @@ jobs:
       - name: Attempt local signing and activation with existing runner security settings
         env:
           CNG_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          CNG_ENABLE_EXTENSION_DEVELOPER_MODE: '1'
         run: python3 scripts/experimental_activation_probe.py
       - name: Preserve evidence regardless of result
         if: always()
