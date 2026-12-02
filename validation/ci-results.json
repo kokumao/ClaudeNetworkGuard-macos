@@ -1,43 +1,81 @@
 {
   "version": "0.2.0",
-  "status": "CROSS_BUILDS_PENDING",
-  "pullRequest": "https://github.com/kokumao/ClaudeNetworkGuard-macos/pull/2",
-  "localPolicyTests": 100,
-  "swiftTestCases": 20,
+  "status": "UNSIGNED_BUILDS_PASS_NATIVE_ACCEPTANCE_PENDING",
+  "sourceImplementationComplete": true,
+  "testedCommit": "45acbaee51fefa88b4d120a61ac3b81c0c70ef6d",
+  "workflowRun": {
+    "id": 46970832371,
+    "url": "https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46970832371",
+    "conclusion": "success"
+  },
+  "builds": [
+    {
+      "target": "x86_64",
+      "host": "x86_64",
+      "unsignedAppAndExtension": "PASS",
+      "bundleValidation": "PASS",
+      "jobId": 143784681274
+    },
+    {
+      "target": "arm64",
+      "host": "x86_64",
+      "method": "Cross-compiled on Intel; not executed on ARM",
+      "unsignedAppAndExtension": "PASS",
+      "bundleValidation": "PASS",
+      "jobId": 143784680457
+    }
+  ],
+  "runtimeTests": {
+    "host": "x86_64",
+    "platform": "macOS",
+    "productionPolicyTests": 100,
+    "swiftAndJavaScriptCoreTests": 20,
+    "status": "PASS"
+  },
+  "nativeARMRuntimeTests": "NOT_RUN_RUNNER_UNAVAILABLE",
+  "nativeARMWorkflow": ".github/workflows/macos.yml (manual, actual architecture checked)",
+  "nativeARMAttempts": [
+    {
+      "run": 46963046467,
+      "runner": "macos-15",
+      "result": "Cancelled before runner allocation"
+    },
+    {
+      "run": 46967551701,
+      "runner": "macos-26",
+      "result": "Cancelled before runner allocation"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15655815195,
+      "name": "macos-diagnostics-x86_64",
+      "sha256": "45c756b1450987808ae33bf4b0a031d77b7033c88fde476afefbd87026aa2a26",
+      "expiresAt": "2026-12-09T21:09:40Z"
+    },
+    {
+      "id": 15655765150,
+      "name": "macos-UNSIGNED-DEVELOPMENT-x86_64",
+      "sha256": "cfa83192ebaab21e2741102769a9f547835e65a49afa9cfd843b7ee11923f61e",
+      "expiresAt": "2026-12-09T21:09:42Z"
+    },
+    {
+      "id": 15654778831,
+      "name": "macos-diagnostics-arm64",
+      "sha256": "e2485041fd4e92f77a4867bd91ba2e716258eb1a66bd31722cacb95b0a882650",
+      "expiresAt": "2026-12-09T21:08:59Z"
+    },
+    {
+      "id": 15653634210,
+      "name": "macos-UNSIGNED-DEVELOPMENT-arm64",
+      "sha256": "9eacb2ae7846dc18fe15c565a44c20b21fcb8feecaf9ecd2d1e654b0de65b52a",
+      "expiresAt": "2026-12-09T21:09:00Z"
+    }
+  ],
   "independentCrashAndBootDeny": "IMPLEMENTED_OS_PER_APP_PROFILE_NATIVE_TEST_PENDING",
   "dnsEnforcement": "IMPLEMENTED_NUMERIC_VPN_BOUND_FORWARDER_NATIVE_TEST_PENDING",
   "systemExtensionActivation": "NOT_RUN",
   "vpnAndDNSLeakTests": "NOT_RUN",
   "releaseReady": false,
-  "windowsInstallationChanged": false,
-  "testedCommit": "1c6c1da0cb0dc6b5b7d0dac6144b21c7fd9bc8a7",
-  "intel": {
-    "status": "PASS",
-    "policyTests": 100,
-    "swiftXCTestCases": 20,
-    "unsignedAppAndExtension": "PASS",
-    "bundleValidation": "PASS",
-    "jobId": 143756185033
-  },
-  "appleSilicon": {
-    "nativeUnitTests": "NOT_RUN_RUNNER_UNAVAILABLE",
-    "crossCompilation": "PENDING"
-  },
-  "previousWorkflowRun": {
-    "id": 46967551701,
-    "url": "https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46967551701",
-    "result": "Intel PASS; ARM cancelled before runner allocation"
-  },
-  "nativeArmAttempts": [
-    {
-      "run": 46963046467,
-      "runner": "macos-15",
-      "result": "Unallocated; cancelled"
-    },
-    {
-      "run": 46967551701,
-      "runner": "macos-26",
-      "result": "Unallocated; cancelled"
-    }
-  ]
+  "windowsInstallationChanged": false
 }

@@ -16,3 +16,4 @@ Open gate: sleep_wake_reconnect
 Open gate: ip_country_probe_failures
 Open gate: loopback_udp_and_identity
 Open gate: coexistence_and_removal
+Open gate: native_swift_tests_on_arm64
