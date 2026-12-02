@@ -70,8 +70,13 @@ def main():
             if developer_status["exitCode"] != 0 or not ("off" in mode or "disabled" in mode or "on" in mode or "enabled" in mode):
                 raise RuntimeError("Cannot determine original extension developer mode; refusing to change it")
             was_off = "off" in mode or "disabled" in mode
-            run("developer-mode-enable", ["sudo", "systemextensionsctl", "developer", "on"], required=True)
             restore_developer_mode = was_off
+            report["extensionDeveloperModeChangeAttempted"] = True
+            report["systemSecuritySettingsChanged"] = "unknown_until_command_completes"
+            enabled = run("developer-mode-enable", ["sudo", "systemextensionsctl", "developer", "on"])
+            report["extensionDeveloperModeEnableExitCode"] = enabled["exitCode"]
+            if enabled["exitCode"] != 0:
+                raise RuntimeError(f"developer-mode-enable failed with exit {enabled['exitCode']}; state change is unconfirmed")
             report["systemSecuritySettingsChanged"] = was_off
             report["extensionDeveloperModeRequested"] = "on"
         run("extensions-before", ["systemextensionsctl", "list"])
@@ -119,9 +124,12 @@ def main():
             executable = DESTINATION / "Contents/MacOS/ClaudeNetworkGuard"
             run("deactivation-process", [str(executable), "deactivate",
                 str(OUTPUT / "deactivation.json")], timeout=55)
-            shutil.rmtree(DESTINATION)
+            try:
+                shutil.rmtree(DESTINATION)
+            except OSError as error:
+                report["applicationCleanupError"] = str(error)
         if restore_developer_mode:
-            restored = run("developer-mode-restore", ["sudo", "systemextensionsctl", "developer", "off"])
+            restored = run("developer-mode-restore", ["sudo", "systemextensionsctl", "developer", "off"], timeout=15)
             report["extensionDeveloperModeRestored"] = restored["exitCode"] == 0
         run("extensions-final", ["systemextensionsctl", "list"])
         run("system-log", ["sudo", "log", "show", "--last", "8m", "--style", "compact",

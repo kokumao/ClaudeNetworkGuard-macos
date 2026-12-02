@@ -1,0 +1,41 @@
+{
+  "sourceVersion": "0.2.0",
+  "productionSourceCommit": "57fc70726c15a79dd50dcbcdab0a51c72603071c",
+  "macOS": "ProductName:\t\tmacOS\nProductVersion:\t\t15.7.9\nBuildVersion:\t\t24G830",
+  "architecture": "x86_64",
+  "sipInitiallyDisabled": true,
+  "appleDeveloperAccountUsed": false,
+  "overall": "INCONCLUSIVE_REQUIRES_CONTROLLED_MAC_APPROVAL",
+  "runs": [
+    {
+      "url": "https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46990841187",
+      "commit": "30efab763003477da0ead09f5e7b66567996e612",
+      "productionProviderBuild": "PASS",
+      "adHocSignatureVerification": "PASS",
+      "activation": "NEEDS_USER_APPROVAL",
+      "extensionListed": true,
+      "extensionActive": "NOT_CONFIRMED",
+      "deactivation": "TIMED_OUT_55_SECONDS",
+      "systemSecuritySettingsChanged": false
+    },
+    {
+      "url": "https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46991505459",
+      "commit": "b7652861847a7e58eaf849b7ac99c00b990bd450",
+      "productionProviderBuild": "PASS",
+      "developerModeInitially": "off",
+      "developerModeEnable": "TIMED_OUT_60_SECONDS",
+      "securitySettingsChange": "UNKNOWN_AFTER_TIMEOUT",
+      "activation": "NOT_RUN",
+      "note": "Original runner report used a false default before command completion; no-change must not be inferred from that flag."
+    }
+  ],
+  "productionProviderSourcesChanged": false,
+  "hostExecutableReplacedWithActivationHarness": true,
+  "systemExtensionActivation": "NOT_CONFIRMED",
+  "vpnProfileInstalled": false,
+  "networkProtectionValidated": false,
+  "nativeNetworkTests": "NOT_RUN",
+  "crashAndBootTests": "NOT_RUN",
+  "appleSiliconTests": "NOT_RUN",
+  "laterHarnessCleanupAdjustmentMacOSTested": false
+}
