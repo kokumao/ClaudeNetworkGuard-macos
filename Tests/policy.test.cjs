@@ -155,3 +155,6 @@ test("mapped helpers and DNS cannot obtain a bypass verdict", () => {
 });
 test("unrecognised network protocols are denied", () => assert.equal(P.decideMappedFlow(config(),state(),101,{...flow,transport:"icmp"}).route,"deny"));
 test("control bytes in hostnames are rejected", () => assert.equal(P.decideMappedFlow(config(),state(),101,{...flow,host:"evil\r\nHost: other"}).route,"deny"));
+test("renamed Claude Desktop is recognised by its signing identifier", () => assert.equal(P.classifyIdentity({...identity("/Applications/Renamed.app"),signingIdentifier:"com.anthropic.claudefordesktop"}),"protected"));
+test("Claude Cowork app is in scope", () => assert.equal(P.classifyIdentity(identity("/Applications/Claude Cowork.app/Contents/MacOS/helper")),"protected"));
+test("Clauden app is in scope", () => assert.equal(P.classifyIdentity(identity("/Applications/Clauden.app/Contents/MacOS/Clauden")),"protected"));

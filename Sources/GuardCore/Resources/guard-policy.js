@@ -32,10 +32,10 @@
         identity.path[0] !== "/" || /[\x00-\x1f]/.test(identity.path)) return "unknown";
     var path = identity.path.toLowerCase(), base = path.split("/").pop();
     var signing = String(identity.signingIdentifier || "").toLowerCase();
-    if (/(^|\/)claude(?: code)?\.app(\/|$)/.test(path) ||
+    if (/(^|\/)claude(?:n| code| cowork)?\.app(\/|$)/.test(path) ||
         /(^|\/)claude(?:-code|-mem)?(\/|$)/.test(path) ||
-        /^(com\.anthropic\.(claude|claudecode))(\.|$)/.test(signing) ||
-        /^(claude|claude-code|claude-mem|claude-mem-worker|chroma-mcp|headroom|node|nodejs|bun|uv|uvx|python(?:w|\d+(?:\.\d+)*)?)$/.test(base))
+        signing.indexOf("com.anthropic.claude") === 0 || signing === "space.teleopen.clauden" ||
+        /^(claude|clauden|claude-code|claude-mem|claude-mem-worker|chroma-mcp|headroom|node|nodejs|bun|uv|uvx|python(?:w|\d+(?:\.\d+)*)?)$/.test(base))
       return "protected";
     return "other";
   }

@@ -1,23 +1,29 @@
 {
-  "requestedScope": "Publish anonymized source to the user-provided public GitHub repository and run macOS CI. Full native network testing still needs a controlled signed Mac environment.",
-  "sourcePreparation": "COMPLETE",
-  "localPolicyTestsPassed": 74,
+  "requestedScope": "Complete macOS implementation so only signed native acceptance testing remains",
+  "sourcePreparation": "COMPLETE_PENDING_CI",
+  "localPolicyTestsPassed": 96,
   "projectStructureValidation": "PASS",
-  "macOSCompilation": "PASS: unsigned app and system extension compiled on arm64 and x86_64",
-  "githubActionsExecution": "PASS: https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46946903776",
+  "macOSCompilation": "0.2.0 retry pending after SDK compatibility fix",
+  "githubActionsExecution": "PR 2 in progress",
   "systemExtensionActivation": "NOT_RUN",
   "nativeNetworkTests": "NOT_RUN",
   "productionProtectionReady": false,
   "mustResolveBeforeProduction": [
-    "Independent deny during provider death or stop",
-    "Protection before login and extension startup",
-    "DNS enforcement",
-    "Native traffic coverage and lifecycle tests on Intel and Apple Silicon"
+    "Sign and activate app/extension and install the generated System profile",
+    "Run persistent-routing crash/boot and VPN/DNS packet-capture acceptance tests on controlled Macs"
   ],
   "windowsInstallationChanged": false,
-  "nextStep": "Implement independent provider-crash/boot deny and DNS enforcement, then obtain a signed controlled Mac environment for activation and VPN/leak/lifecycle tests. See docs/NATIVE-TESTS.md.",
-  "macOSPolicyTestsPerArchitecture": 74,
-  "macOSXCTestCasesPerArchitecture": 4,
+  "nextStep": "Finish PR 2 CI on Intel/Apple Silicon, integrate the implementation, then perform only signed native acceptance tests. No production safety claim before those tests.",
+  "macOSPolicyTestsPerArchitecture": 96,
+  "macOSXCTestCasesPerArchitecture": 18,
   "repository": "https://github.com/kokumao/ClaudeNetworkGuard-macos",
-  "testedCommit": "969f13af49218db8fbee99209a45b89d60fa8404"
+  "testedCommit": "969f13af49218db8fbee99209a45b89d60fa8404",
+  "implementationVersion": "0.2.0",
+  "implementedMechanisms": [
+    "OS-persistent per-app VPN profile with no disconnect/domain bypass",
+    "Claimed flows never bypass the provider",
+    "VPN-bound UDP/TCP DNS and explicit numeric bootstrap/hostname resolution",
+    "Stable signing-identity catalog and launcher/helper mappings",
+    "Administrator profile installation flow and configuration coverage checks"
+  ]
 }

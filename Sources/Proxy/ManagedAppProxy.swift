@@ -40,7 +40,14 @@ final class ManagedAppProxy: NEAppProxyProvider {
                 let settings = NETunnelNetworkSettings(tunnelRemoteAddress: "127.0.0.1")
                 let dns = NEDNSSettings(servers: [config.dnsServerIPv4])
                 dns.matchDomains = [""]; dns.matchDomainsNoSearch = true
-                if #available(macOS 26.0, *) { dns.allowFailover = false }
+                if #available(macOS 26.0, *) {
+                    // This is the documented macOS 26 allowFailover property. Use its
+                    // Objective-C accessor so older supported Xcode SDKs can build this target.
+                    guard dns.responds(to: NSSelectorFromString("setAllowFailover:")) else {
+                        throw GuardError.message("System DNS failover control unavailable")
+                    }
+                    dns.setValue(false, forKey: "allowFailover")
+                }
                 settings.dnsSettings = dns
                 self.setTunnelNetworkSettings(settings) { error in
                     self.queue.async {

@@ -4,6 +4,8 @@
   "sourceSha256": "",
   "platforms": [],
   "gates": {
+    "persistent_system_profile_and_tools": {"status": "NOT_RUN", "evidence": ""},
+    "dns_bootstrap_and_hostname_resolution": {"status": "NOT_RUN", "evidence": ""},
     "signed_build_and_activation": {"status": "NOT_RUN", "evidence": ""},
     "protected_process_coverage": {"status": "NOT_RUN", "evidence": ""},
     "vpn_drop_existing_flows": {"status": "NOT_RUN", "evidence": ""},

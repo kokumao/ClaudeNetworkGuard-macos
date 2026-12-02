@@ -40,7 +40,7 @@ def main():
         "swiftCompilation": "NOT_RUN", "xcodeBuild": "NOT_RUN", "swiftXCTest": "NOT_RUN",
         "ciExecution": "NOT_RUN", "systemExtensionActivation": "NOT_RUN", "nativeLeakTests": "NOT_RUN",
         "releaseReady": False,
-        "knownOpenRequirements": ["Independent deny when provider is stopped or crashes", "Before-login traffic barrier", "DNS path enforcement", "Full native flow/process/loopback coverage"]}
+        "nativeAcceptancePending": ["Persistent per-app rules during provider crash and boot", "VPN-bound DNS and no resolver fallback", "Signed activation, process coverage, sleep/wake and third-party VPN coexistence"]}
     (output / "local-validation.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
     return 0 if all(value["status"] == "PASS" for value in results.values()) else 1

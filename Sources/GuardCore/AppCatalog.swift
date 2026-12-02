@@ -32,11 +32,23 @@ enum AppCatalog {
     static func scan(policy: PolicyEngine, hostBundleID: String, extraPaths: [String] = [], includeDefaultRoots: Bool = true) -> CatalogResult {
         let fm = FileManager.default, home = fm.homeDirectoryForCurrentUser
         let defaults = ["/Applications", "/System/Applications", "/System/Library/CoreServices", "/usr/bin", "/usr/local/bin", "/opt/homebrew/bin",
-                     "/opt/homebrew/Cellar", "/Library/Frameworks/Python.framework", "/Library/Application Support/Claude"]
+                     "/opt/homebrew/Cellar", "/Library/Frameworks/Python.framework", "/Library/Application Support/Claude",
+                     "/Library/Developer/CommandLineTools/usr/bin", "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework",
+                     "/opt/anaconda3", "/opt/miniconda3"]
             .map { URL(fileURLWithPath: $0) } +
             ["Applications", ".local/bin", ".bun/bin", ".pyenv/versions", ".nvm/versions/node", ".volta/tools/image/node",
-             ".local/share/uv/python", ".claude", "Library/Application Support/Claude"].map { home.appendingPathComponent($0) }
-        let roots = (includeDefaultRoots ? defaults : []) + extraPaths.map { URL(fileURLWithPath: $0) }
+             ".local/share/uv/python", ".local/share/mise/installs", ".asdf/installs", "miniconda3", "anaconda3", "miniforge3",
+             ".claude", "Library/Application Support/Claude"].map { home.appendingPathComponent($0) }
+        var roots = (includeDefaultRoots ? defaults : []) + extraPaths.map { URL(fileURLWithPath: $0) }
+        if includeDefaultRoots {
+            for directory in [URL(fileURLWithPath: "/Applications"), home.appendingPathComponent("Applications")] {
+                for app in (try? fm.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? []
+                    where app.pathExtension == "app" && app.lastPathComponent.lowercased().hasPrefix("xcode") {
+                    roots.append(app.appendingPathComponent("Contents/Developer/usr/bin"))
+                    roots.append(app.appendingPathComponent("Contents/Developer/Library/Frameworks/Python3.framework"))
+                }
+            }
+        }
         var result = CatalogResult(), seen = Set<String>(), ids = Set<String>(), hostIDs = Set<String>(), examined = 0
         func inspect(_ original: URL, toolHost: Bool = false) {
             let url = original.resolvingSymlinksInPath()
@@ -59,7 +71,8 @@ enum AppCatalog {
                 guard code.identifier != hostBundleID, code.identifier != hostBundleID + ".Proxy" else { return }
                 _ = try PerAppProfile.identifierRequirement(code.identifier)
                 let target = ProfileTarget(signingIdentifier: code.identifier, sourcePath: original.path)
-                if protected {
+                let signedTarget = policy.classify(["resolved": true, "path": original.path, "signingIdentifier": code.identifier]) == "protected"
+                if protected || signedTarget {
                     if ids.insert(code.identifier).inserted { result.targets.append(target) }
                 } else if hostIDs.insert(code.identifier).inserted { result.toolHosts.append(target) }
             } catch { if protected { result.unresolved.append(original.path) } }
