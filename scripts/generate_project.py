@@ -33,8 +33,8 @@ def generate():
         objects[ref] = {"isa": isa, **fields}
         return ref
 
-    core = ["Sources/GuardCore/GuardCore.swift", "Sources/GuardCore/HTTPResponse.swift"]
-    app = ["Sources/App/main.swift", "Sources/App/AppDelegate.swift"] + core
+    core = [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "Sources/GuardCore").glob("*.swift"))]
+    app = [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "Sources/App").glob("*.swift"))] + core
     proxy = [str(p.relative_to(ROOT)).replace("\\", "/") for p in sorted((ROOT / "Sources/Proxy").glob("*.swift"))] + core
     policy_path = "Sources/GuardCore/Resources/guard-policy.js"
     refs = {}
@@ -61,7 +61,7 @@ def generate():
 
     project_configs = configs("project", {"MACOSX_DEPLOYMENT_TARGET": "13.0", "SDKROOT": "macosx", "SWIFT_VERSION": "5.0",
         "CLANG_ENABLE_MODULES": "YES", "ENABLE_HARDENED_RUNTIME": "YES", "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "1", "MARKETING_VERSION": "0.1.0"})
+        "CURRENT_PROJECT_VERSION": "2", "MARKETING_VERSION": "0.2.0"})
     def source_phase(target, files):
         builds = [obj("build:" + target + ":" + path, "PBXBuildFile", fileRef=refs[path]) for path in files]
         return obj("sources:" + target, "PBXSourcesBuildPhase", buildActionMask=2147483647, files=builds, runOnlyForDeploymentPostprocessing=0)
@@ -82,7 +82,7 @@ def generate():
             builds.append(obj("frameworkbuild:" + target + ":" + name, "PBXBuildFile", fileRef=ref))
         return obj("frameworks:" + target, "PBXFrameworksBuildPhase", buildActionMask=2147483647, files=builds, runOnlyForDeploymentPostprocessing=0)
 
-    shared = ["Foundation", "NetworkExtension", "JavaScriptCore"]
+    shared = ["Foundation", "NetworkExtension", "JavaScriptCore", "Security"]
     proxy_settings = {"PRODUCT_NAME": "$(CNG_BUNDLE_PREFIX).ClaudeNetworkGuard.Proxy", "PRODUCT_MODULE_NAME": "ClaudeNetworkGuardProxy",
         "PRODUCT_BUNDLE_IDENTIFIER": "$(CNG_BUNDLE_PREFIX).ClaudeNetworkGuard.Proxy", "INFOPLIST_FILE": "Config/Proxy-Info.plist",
         "CODE_SIGN_ENTITLEMENTS": "Config/Proxy.entitlements", "SKIP_INSTALL": "YES", "INSTALL_PATH": "$(LOCAL_LIBRARY_DIR)/SystemExtensions",
@@ -106,7 +106,7 @@ def generate():
     app_target = obj("target:app", "PBXNativeTarget", name="ClaudeNetworkGuard", productName="ClaudeNetworkGuard",
         productType="com.apple.product-type.application", productReference=app_product,
         buildConfigurationList=configs("app", app_settings), dependencies=[dependency], buildRules=[],
-        buildPhases=[source_phase("app", app), frameworks("app", shared + ["AppKit", "SystemExtensions", "ServiceManagement"]), resources("app"), embed])
+        buildPhases=[source_phase("app", app), frameworks("app", shared + ["AppKit", "SystemExtensions"]), resources("app"), embed])
     obj("project", "PBXProject", attributes={"LastUpgradeCheck": "1600", "BuildIndependentTargetsInParallel": "YES"},
         buildConfigurationList=project_configs, compatibilityVersion="Xcode 14.0", developmentRegion="en", knownRegions=["en", "Base"],
         mainGroup=root_group, productRefGroup=products, projectDirPath="", projectRoot="", targets=[app_target, proxy_target])

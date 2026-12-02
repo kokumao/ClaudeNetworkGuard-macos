@@ -11,10 +11,10 @@ final class CoreTests: XCTestCase {
         let state: [String: Any] = ["interfaceUp": true, "interfaceName": "utun7", "interfaceIndex": 17,
             "proofInterfaceName": "utun7", "proofInterfaceIndex": 17, "verifiedAt": 100,
             "countryVerifiedAt": 100, "publicIP": "8.8.8.8", "countryIP": "8.8.8.8", "country": "IE"]
-        let args: [Any] = [config.dictionary, state, 101, identity, ["transport": "tcp", "host": "example.com"]]
-        XCTAssertEqual(engine.call("decideFlow", args)["route"] as? String, "vpn")
+        let args: [Any] = [config.dictionary, state, 101, ["transport": "tcp", "host": "example.com", "port": 443]]
+        XCTAssertEqual(engine.call("decideMappedFlow", args)["route"] as? String, "vpn")
         var expired = args; expired[2] = 115
-        XCTAssertEqual(engine.call("decideFlow", expired)["route"] as? String, "deny")
+        XCTAssertEqual(engine.call("decideMappedFlow", expired)["route"] as? String, "deny")
         var russian = state; russian["country"] = "RU"
         XCTAssertEqual(engine.call("health", [config.dictionary, russian, 101])["allowed"] as? Bool, false)
     }

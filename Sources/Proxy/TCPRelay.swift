@@ -3,10 +3,15 @@ import Network
 import NetworkExtension
 
 /// Opaque byte relay: no TLS interception. Every outgoing connection requires the selected utun.
-final class TCPRelay {
+final class TCPRelay: GuardRelay {
     let id = UUID()
     private let flow: NEAppProxyTCPFlow
-    private let connection: NWConnection
+    private var connection: NWConnection?
+    private var resolver: BoundDNSClient?
+    private let host: String
+    private let port: Network.NWEndpoint.Port
+    private let interface: NWInterface?
+    private let dnsServer: String
     private let queue: DispatchQueue
     private let permitted: () -> Bool
     private let ended: (UUID) -> Void
@@ -15,18 +20,31 @@ final class TCPRelay {
     private var remoteEOF = false
     private var deadline: DispatchWorkItem?
     init(flow: NEAppProxyTCPFlow, host: String, port: Network.NWEndpoint.Port,
-         interface: NWInterface?, queue: DispatchQueue,
+         interface: NWInterface?, dnsServer: String, queue: DispatchQueue,
          permitted: @escaping () -> Bool, ended: @escaping (UUID) -> Void) {
         self.flow = flow; self.queue = queue; self.permitted = permitted; self.ended = ended
-        let parameters = NWParameters.tcp
-        if let interface { parameters.requiredInterface = interface }
-        connection = NWConnection(host: Network.NWEndpoint.Host(host), port: port, using: parameters)
+        self.host = host; self.port = port; self.interface = interface; self.dnsServer = dnsServer
     }
     func start() {
         guard !closed else { return }
         let timeout = DispatchWorkItem { [weak self] in self?.cancel() }
         deadline = timeout
         queue.asyncAfter(deadline: .now() + 10, execute: timeout)
+        if IPv4Address(host) != nil || IPv6Address(host) != nil { connect(host); return }
+        guard let interface else { cancel(); return }
+        let resolver = BoundDNSClient(queue: queue, server: dnsServer); self.resolver = resolver
+        resolver.resolve(host, on: interface) { [weak self] response in
+            guard let self, !self.closed, self.permitted() else { self?.cancel(); return }
+            if case .success(let addresses) = response, let address = addresses.first { self.connect(address) }
+            else { self.cancel() }
+        }
+    }
+    private func connect(_ address: String) {
+        guard !closed, permitted(), IPv4Address(address) != nil || IPv6Address(address) != nil else { cancel(); return }
+        let parameters = NWParameters.tcp
+        if let interface { parameters.requiredInterface = interface }
+        let connection = NWConnection(host: Network.NWEndpoint.Host(address), port: port, using: parameters)
+        self.connection = connection
         connection.stateUpdateHandler = { [weak self] state in
             guard let self, !self.closed else { return }
             switch state {
@@ -51,18 +69,19 @@ final class TCPRelay {
     }
     private func close(_ error: Error?) {
         guard !closed else { return }; closed = true
-        deadline?.cancel(); connection.stateUpdateHandler = nil; connection.cancel()
+        deadline?.cancel(); resolver?.cancel(); resolver = nil
+        connection?.stateUpdateHandler = nil; connection?.cancel(); connection = nil
         flow.closeReadWithError(error); flow.closeWriteWithError(error)
         ended(id)
     }
     private func readApp() {
-        guard !closed, permitted() else { cancel(); return }
+        guard !closed, permitted(), let connection else { cancel(); return }
         flow.readData { [weak self] data, error in
             guard let self else { return }
             self.queue.async {
                 guard !self.closed, self.permitted(), error == nil, let data else { self.cancel(); return }
                 let eof = data.isEmpty
-                self.connection.send(content: eof ? nil : data, contentContext: eof ? .finalMessage : .defaultMessage,
+                connection.send(content: eof ? nil : data, contentContext: eof ? .finalMessage : .defaultMessage,
                                      isComplete: true, completion: .contentProcessed { [weak self] error in
                     guard let self else { return }
                     if error != nil { self.cancel() }
@@ -73,7 +92,7 @@ final class TCPRelay {
         }
     }
     private func readRemote() {
-        guard !closed, permitted() else { cancel(); return }
+        guard !closed, permitted(), let connection else { cancel(); return }
         connection.receive(minimumIncompleteLength: 1, maximumLength: 64 * 1024) { [weak self] data, _, complete, error in
             guard let self, !self.closed else { return }
             guard self.permitted(), error == nil else { self.cancel(); return }

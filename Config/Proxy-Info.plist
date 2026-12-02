@@ -9,6 +9,6 @@
   <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
   <key>NSSystemExtensionUsageDescription</key><string>Направление соединений Claude и общих сред выполнения через проверенный VPN.</string>
   <key>NetworkExtension</key><dict><key>NEProviderClasses</key><dict>
-    <key>com.apple.networkextension.app-proxy</key><string>$(PRODUCT_MODULE_NAME).TransparentProxy</string>
+    <key>com.apple.networkextension.app-proxy</key><string>$(PRODUCT_MODULE_NAME).ManagedAppProxy</string>
   </dict></dict>
 </dict></plist>

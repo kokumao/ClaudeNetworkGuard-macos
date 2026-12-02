@@ -2,7 +2,9 @@ import Foundation
 import JavaScriptCore
 
 public struct GuardConfiguration: Codable {
-    public var version = 1
+    public var version = 2
+    public var routingMode = "per-app"
+    public var dnsServerIPv4 = "1.1.1.1"
     public var interfaceName: String
     public var expectedPublicIP: String
     public var leaseSeconds = 15

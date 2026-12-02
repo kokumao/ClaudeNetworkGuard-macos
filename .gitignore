@@ -9,4 +9,5 @@ xcuserdata/
 *.mobileprovision
 *.provisionprofile
 *.key
+*.mobileconfig
 node_modules/

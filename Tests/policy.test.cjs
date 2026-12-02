@@ -6,15 +6,15 @@ const path = require("node:path");
 const vm = require("node:vm");
 const policyFile = path.join(__dirname, "../Sources/GuardCore/Resources/guard-policy.js");
 const P = require(policyFile);
-const config = () => ({version:1, interfaceName:"utun7", expectedPublicIP:"8.8.8.8",
+const config = () => ({version:2, routingMode:"per-app", dnsServerIPv4:"1.1.1.1", interfaceName:"utun7", expectedPublicIP:"8.8.8.8",
   leaseSeconds:15, probeSeconds:5, countryMaxAgeSeconds:300});
 const state = () => ({interfaceUp:true, interfaceName:"utun7", interfaceIndex:17,
   proofInterfaceName:"utun7", proofInterfaceIndex:17, verifiedAt:100, countryVerifiedAt:100,
   publicIP:"8.8.8.8", countryIP:"8.8.8.8", country:"IE"});
 const identity = (path = "/usr/local/bin/node") => ({resolved:true, path, signingIdentifier:""});
-const flow = {transport:"tcp", host:"example.com"};
+const flow = {transport:"tcp", host:"example.com", port:443};
 function decide(c = config(), s = state(), now = 101, i = identity(), f = flow) {
-  return P.decideFlow(c, s, now, i, f);
+  return P.decideMappedFlow(c, s, now, f);
 }
 test("valid pin and tunnel configuration", () => assert.equal(P.validateConfiguration(config()).valid, true));
 for (const ip of ["", "RU", "1.2.3", "001.2.3.4", "256.1.1.1", "127.0.0.1", "10.0.0.1", "172.16.0.1",
@@ -40,11 +40,11 @@ test("signed Anthropic helper outside app directory", () => {
 test("similar names are not automatically trusted as protected identities", () => {
   assert.equal(P.classifyIdentity(identity("/Applications/NotClaude.app/Contents/MacOS/NotClaude")), "other");
 });
-test("other identifiable programs keep their normal routing", () => {
-  assert.equal(decide(config(), {}, 101, identity("/usr/bin/safari")).route, "bypass");
+test("other identifiable programs are outside the discovery scope", () => {
+  assert.equal(P.classifyIdentity(identity("/usr/bin/safari")), "other");
 });
 for (const i of [undefined, {}, {resolved:true}, {resolved:true,path:"node"}, identity("/tmp/a\u0000node")]) {
-  test(`unresolved identity ${JSON.stringify(i)}`, () => assert.equal(P.decideFlow(config(), state(), 101, i, flow).route, "deny"));
+  test(`unresolved catalog identity ${JSON.stringify(i)}`, () => assert.equal(P.classifyIdentity(i), "unknown"));
 }
 test("verified TCP uses VPN", () => assert.equal(decide().route, "vpn"));
 test("binding to physical interface is denied even with healthy VPN", () => {
@@ -105,11 +105,11 @@ test("country proof has an independent deadline", () => {
 });
 test("negative, missing and nonfinite time fail closed", () => {
   for (const now of [-1, undefined, NaN, Infinity, "101"]) {
-    assert.equal(P.decideFlow(config(), state(), now, identity(), flow).route, "deny");
+    assert.equal(P.decideMappedFlow(config(), state(), now, flow).route, "deny");
   }
 });
 test("protected UDP/QUIC is denied even with VPN", () => {
-  assert.equal(decide(config(), state(), 101, identity(), {transport:"udp",host:"1.1.1.1"}).reason, "udp_not_supported");
+  assert.equal(decide(config(), state(), 101, identity(), {transport:"udp",host:"1.1.1.1",port:443}).reason, "udp_not_supported");
 });
 test("unknown and empty endpoints fail closed", () => {
   for (const host of [undefined, null, ""]) assert.equal(decide(config(), state(), 101, identity(), {...flow,host}).route, "deny");
@@ -126,5 +126,32 @@ test("policy also loads as a global in a JavaScriptCore-like context", () => {
   const context = vm.createContext({});
   vm.runInContext(fs.readFileSync(policyFile,"utf8"), context);
   assert.equal(context.GuardPolicy.health(config(), state(), 101).allowed, true);
-  assert.equal(context.GuardPolicy.decideFlow(config(), {}, 101, identity(), flow).route, "deny");
+  assert.equal(context.GuardPolicy.decideMappedFlow(config(), {}, 101, flow).route, "deny");
 });
+test("legacy transparent configuration cannot be accepted", () => {
+  assert.equal(P.validateConfiguration({...config(),version:1,routingMode:"transparent"}).valid,false);
+});
+for (const server of ["localhost","127.0.0.1","10.0.0.1","::1",""]) {
+  test(`resolver must be numeric and public: ${server}`, () => assert.equal(P.validateConfiguration({...config(),dnsServerIPv4:server}).valid,false));
+}
+for (const transport of ["tcp","udp"]) {
+  test(`${transport} DNS uses VPN while lease is valid`, () => {
+    const f={transport,host:"8.8.8.8",port:53};
+    assert.equal(P.decideMappedFlow(config(),state(),101,f).route,"vpn_dns");
+    assert.equal(P.decideMappedFlow(config(),state(),115,f).route,"deny");
+    assert.equal(P.decideMappedFlow(config(),{...state(),interfaceUp:false},101,f).route,"deny");
+    assert.equal(P.decideMappedFlow(config(),{...state(),country:"RU"},101,f).route,"deny");
+  });
+}
+for (const port of [0,65536,-1,null,undefined,"443",NaN,Infinity]) {
+  test(`reject invalid mapped port ${String(port)}`, () => assert.equal(P.decideMappedFlow(config(),state(),101,{...flow,port}).route,"deny"));
+}
+test("mapped helpers and DNS cannot obtain a bypass verdict", () => {
+  for(const s of [state(),{}, {...state(),publicIP:"1.1.1.1"}]) {
+    for(const f of [flow,{...flow,transport:"udp"},{...flow,port:53}]) {
+      assert.notEqual(P.decideMappedFlow(config(),s,101,f).route,"bypass");
+    }
+  }
+});
+test("unrecognised network protocols are denied", () => assert.equal(P.decideMappedFlow(config(),state(),101,{...flow,transport:"icmp"}).route,"deny"));
+test("control bytes in hostnames are rejected", () => assert.equal(P.decideMappedFlow(config(),state(),101,{...flow,host:"evil\r\nHost: other"}).route,"deny"));

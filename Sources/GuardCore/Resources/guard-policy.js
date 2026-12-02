@@ -19,9 +19,10 @@
   function validateConfiguration(c) {
     var errors = [];
     if (!c || typeof c !== "object") return {valid:false, errors:["configuration_missing"]};
-    if (c.version !== 1) errors.push("configuration_version");
+    if (c.version !== 2 || c.routingMode !== "per-app") errors.push("configuration_version");
     if (!/^utun[0-9]+$/.test(c.interfaceName || "")) errors.push("vpn_interface_required");
     if (!publicIPv4(c.expectedPublicIP)) errors.push("public_ipv4_required");
+    if (!publicIPv4(c.dnsServerIPv4)) errors.push("numeric_public_dns_required");
     if (c.leaseSeconds !== 15 || c.probeSeconds !== 5 || c.countryMaxAgeSeconds !== 300)
       errors.push("unsupported_intervals");
     return {valid:errors.length === 0, errors:errors};
@@ -59,22 +60,25 @@
       return {allowed:false, reason:"country_denied"};
     return {allowed:true, reason:"vpn_verified"};
   }
-  function decideFlow(c, s, now, identity, flow) {
-    var kind = classifyIdentity(identity);
-    if (kind === "other") return {route:"bypass", reason:"outside_scope"};
-    if (kind === "unknown") return {route:"deny", reason:"identity_unresolved"};
+  // Every flow delivered to the per-app provider is already claimed by OS rules,
+  // including DNS and helpers. An unrecognised helper must never become a bypass.
+  function decideMappedFlow(c, s, now, flow) {
     var h = health(c, s, now);
     if (!h.allowed) return {route:"deny", reason:h.reason};
-    if (!flow || flow.transport !== "tcp") return {route:"deny", reason:"udp_not_supported"};
-    var host = flow.host;
-    if (typeof host !== "string" || !host.length) return {route:"deny", reason:"invalid_endpoint"};
-    var loop = host === "::1" || (ipv4(host) && host.split(".")[0] === "127");
+    if (!flow || !Number.isInteger(flow.port) || flow.port < 1 || flow.port > 65535 ||
+        typeof flow.host !== "string" || !flow.host.length || /[\x00-\x20]/.test(flow.host))
+      return {route:"deny", reason:"invalid_endpoint"};
     if (flow.isBound === true && flow.boundInterface !== c.interfaceName &&
-        !(loop && flow.boundInterface === "lo0")) return {route:"deny", reason:"bound_interface_denied"};
-    return {route:loop ? "loopback" : "vpn", reason:h.reason};
+        !(flow.boundInterface === "lo0" && (flow.host === "::1" || (ipv4(flow.host) && flow.host.split(".")[0] === "127"))))
+      return {route:"deny", reason:"bound_interface_denied"};
+    if (flow.transport !== "tcp" && flow.transport !== "udp") return {route:"deny", reason:"unsupported_transport"};
+    if (flow.port === 53) return {route:"vpn_dns", reason:"vpn_verified"};
+    if (flow.transport === "udp") return {route:"deny", reason:"udp_not_supported"};
+    var loop = flow.host === "::1" || (ipv4(flow.host) && flow.host.split(".")[0] === "127");
+    return {route:loop ? "loopback" : "vpn", reason:"vpn_verified"};
   }
   var api = {validateConfiguration:validateConfiguration, classifyIdentity:classifyIdentity,
-    health:health, decideFlow:decideFlow};
+    health:health, decideMappedFlow:decideMappedFlow};
   root.GuardPolicy = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 }(typeof globalThis !== "undefined" ? globalThis : this));
