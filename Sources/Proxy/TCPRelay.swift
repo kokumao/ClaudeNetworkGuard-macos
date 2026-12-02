@@ -14,13 +14,13 @@ final class TCPRelay {
     private var appEOF = false
     private var remoteEOF = false
     private var deadline: DispatchWorkItem?
-    init(flow: NEAppProxyTCPFlow, host: String, port: NWEndpoint.Port,
+    init(flow: NEAppProxyTCPFlow, host: String, port: Network.NWEndpoint.Port,
          interface: NWInterface?, queue: DispatchQueue,
          permitted: @escaping () -> Bool, ended: @escaping (UUID) -> Void) {
         self.flow = flow; self.queue = queue; self.permitted = permitted; self.ended = ended
         let parameters = NWParameters.tcp
         if let interface { parameters.requiredInterface = interface }
-        connection = NWConnection(host: NWEndpoint.Host(host), port: port, using: parameters)
+        connection = NWConnection(host: Network.NWEndpoint.Host(host), port: port, using: parameters)
     }
     func start() {
         guard !closed else { return }

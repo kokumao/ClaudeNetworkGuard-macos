@@ -76,7 +76,7 @@ final class TransparentProxy: NETransparentProxyProvider {
             guard !stopped, relays.count < 1024, let policy, let config,
                   let tcp = flow as? NEAppProxyTCPFlow,
                   let endpoint = tcp.remoteEndpoint as? NWHostEndpoint,
-                  let port = UInt16(endpoint.port).flatMap({ NWEndpoint.Port(rawValue: $0) }) else {
+                  let port = UInt16(endpoint.port).flatMap({ Network.NWEndpoint.Port(rawValue: $0) }) else {
                 deny(flow); return true
             }
             refreshInterface()
