@@ -1,6 +1,6 @@
 {
   "version": "0.2.0",
-  "status": "ARM_MACOS_26_MATRIX_PENDING",
+  "status": "CROSS_BUILDS_PENDING",
   "pullRequest": "https://github.com/kokumao/ClaudeNetworkGuard-macos/pull/2",
   "localPolicyTests": 100,
   "swiftTestCases": 20,
@@ -10,7 +10,7 @@
   "vpnAndDNSLeakTests": "NOT_RUN",
   "releaseReady": false,
   "windowsInstallationChanged": false,
-  "testedCommit": "789c94ec81fc72b583c4b37c7edeafc13c077772",
+  "testedCommit": "1c6c1da0cb0dc6b5b7d0dac6144b21c7fd9bc8a7",
   "intel": {
     "status": "PASS",
     "policyTests": 100,
@@ -20,12 +20,24 @@
     "jobId": 143756185033
   },
   "appleSilicon": {
-    "status": "QUEUED_ON_15_RUNNER_REPLACED_BY_26",
-    "note": "Retry uses another standard free runner; production code unchanged"
+    "nativeUnitTests": "NOT_RUN_RUNNER_UNAVAILABLE",
+    "crossCompilation": "PENDING"
   },
   "previousWorkflowRun": {
-    "id": 46963046467,
-    "url": "https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46963046467",
-    "attempt": 2
-  }
+    "id": 46967551701,
+    "url": "https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46967551701",
+    "result": "Intel PASS; ARM cancelled before runner allocation"
+  },
+  "nativeArmAttempts": [
+    {
+      "run": 46963046467,
+      "runner": "macos-15",
+      "result": "Unallocated; cancelled"
+    },
+    {
+      "run": 46967551701,
+      "runner": "macos-26",
+      "result": "Unallocated; cancelled"
+    }
+  ]
 }

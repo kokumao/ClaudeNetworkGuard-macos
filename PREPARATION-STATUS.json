@@ -1,21 +1,20 @@
 {
   "requestedScope": "Complete macOS implementation so only signed native acceptance testing remains",
-  "sourcePreparation": "COMPLETE_PENDING_APPLE_SILICON_CI",
+  "sourcePreparation": "IMPLEMENTATION_COMPLETE_CROSS_BUILD_CI_PENDING",
   "localPolicyTestsPassed": 100,
   "projectStructureValidation": "PASS",
-  "macOSCompilation": "Production code PASS on Intel; updated Intel 15/ARM 26 matrix pending",
-  "githubActionsExecution": "Retry ARM build on standard macos-26; macos-15 remained unallocated",
+  "macOSCompilation": "Intel native build PASS; both target architectures pending automatic cross-build CI",
+  "githubActionsExecution": "Automatic Intel tests + x86_64/arm64 builds; native architecture workflow available separately",
   "systemExtensionActivation": "NOT_RUN",
   "nativeNetworkTests": "NOT_RUN",
   "productionProtectionReady": false,
   "mustResolveBeforeProduction": [
+    "Run native Swift/JavaScriptCore tests on Apple Silicon",
     "Sign and activate app/extension and install the generated System profile",
     "Run persistent-routing crash/boot and VPN/DNS packet-capture acceptance tests on controlled Macs"
   ],
   "windowsInstallationChanged": false,
-  "nextStep": "Finish the queued Apple Silicon CI, integrate PR 2, then sign/activate and execute native acceptance tests. No production safety claim.",
-  "macOSPolicyTestsPerArchitecture": 100,
-  "macOSXCTestCasesPerArchitecture": 20,
+  "nextStep": "Verify both automatic architecture builds, integrate the test candidate, then run native ARM and signed network acceptance tests.",
   "repository": "https://github.com/kokumao/ClaudeNetworkGuard-macos",
   "testedCommit": "789c94ec81fc72b583c4b37c7edeafc13c077772",
   "implementationVersion": "0.2.0",
@@ -25,5 +24,8 @@
     "VPN-bound UDP/TCP DNS and explicit numeric bootstrap/hostname resolution",
     "Stable signing-identity catalog and launcher/helper mappings",
     "Administrator profile installation flow and configuration coverage checks"
-  ]
+  ],
+  "macOSPolicyTestsPassedOnIntel": 100,
+  "macOSSwiftTestsPassedOnIntel": 20,
+  "nativeARMUnitTests": "NOT_RUN_RUNNER_UNAVAILABLE"
 }

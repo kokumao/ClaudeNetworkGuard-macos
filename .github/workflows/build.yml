@@ -1,0 +1,86 @@
+name: macOS builds and Intel tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+defaults:
+  run:
+    shell: bash
+permissions:
+  contents: read
+concurrency:
+  group: builds-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  macos:
+    name: ${{ matrix.arch }} build (Intel host)
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x86_64, arm64]
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Record actual environment
+        run: |
+          mkdir -p build
+          sw_vers > build/environment.txt
+          xcodebuild -version >> build/environment.txt
+          swift --version >> build/environment.txt
+          node --version >> build/environment.txt
+          uname -m >> build/environment.txt
+          test "$(uname -m)" = x86_64
+          printf '%s\n' 'Build target: ${{ matrix.arch }}; execution host: x86_64' >> build/environment.txt
+      - name: Test production policy without network access
+        if: matrix.arch == 'x86_64'
+        run: node --test --test-reporter=tap Tests/policy.test.cjs | tee build/policy.tap
+      - name: Generate and validate project structure
+        run: |
+          python3 scripts/generate_project.py
+          python3 scripts/validate_project.py
+          plutil -lint ClaudeNetworkGuard.xcodeproj/project.pbxproj
+          xcodebuild -list -json -project ClaudeNetworkGuard.xcodeproj > build/xcode-targets.json
+      - name: Run actual Swift and JavaScriptCore tests on Intel
+        if: matrix.arch == 'x86_64'
+        run: swift test --parallel 2>&1 | tee build/swift-test.log
+      - name: Compile app and embedded system extension without signing
+        run: |
+          xcodebuild \
+            -project ClaudeNetworkGuard.xcodeproj \
+            -scheme ClaudeNetworkGuard \
+            -configuration Release \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            ARCHS=${{ matrix.arch }} ONLY_ACTIVE_ARCH=NO build 2>&1 | tee build/xcodebuild.log
+      - name: Validate built bundle
+        run: python3 scripts/validate_bundle.py build/DerivedData/Build/Products/Release/ClaudeNetworkGuard.app
+      - name: Preserve diagnostics even when compilation fails
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: macos-diagnostics-${{ matrix.arch }}
+          path: |
+            build/*.log
+            build/*.tap
+            build/environment.txt
+            build/xcode-targets.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Package unsigned development artifact
+        run: |
+          ditto -c -k --keepParent build/DerivedData/Build/Products/Release/ClaudeNetworkGuard.app build/ClaudeNetworkGuard-UNSIGNED-${{ matrix.arch }}.zip
+          printf '%s\n' 'UNSIGNED DEVELOPMENT BUILD. Target ${{ matrix.arch }}; build host x86_64. Runtime tests were executed only on Intel. ARM native tests and leak tests NOT RUN. Cannot activate this unsigned system extension. See docs/NATIVE-TESTS.md.' > build/ARTIFACT-STATUS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: macos-UNSIGNED-DEVELOPMENT-${{ matrix.arch }}
+          path: |
+            build/ClaudeNetworkGuard-UNSIGNED-*.zip
+            build/ARTIFACT-STATUS.txt
+            build/environment.txt
+            build/xcode-targets.json
+          if-no-files-found: error
+          retention-days: 7
