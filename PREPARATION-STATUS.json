@@ -1,10 +1,10 @@
 {
-  "requestedScope": "Prepare a separate macOS source project and CI for later connection; no Mac, GitHub repository or signing account currently available",
+  "requestedScope": "Publish anonymized source to the user-provided public GitHub repository and run macOS CI. Full native network testing still needs a controlled signed Mac environment.",
   "sourcePreparation": "COMPLETE",
   "localPolicyTestsPassed": 74,
   "projectStructureValidation": "PASS",
-  "macOSCompilation": "NOT_RUN",
-  "githubActionsExecution": "NOT_RUN",
+  "macOSCompilation": "PASS: unsigned app and system extension compiled on arm64 and x86_64",
+  "githubActionsExecution": "PASS: https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46946903776",
   "systemExtensionActivation": "NOT_RUN",
   "nativeNetworkTests": "NOT_RUN",
   "productionProtectionReady": false,
@@ -15,5 +15,9 @@
     "Native traffic coverage and lifecycle tests on Intel and Apple Silicon"
   ],
   "windowsInstallationChanged": false,
-  "nextStep": "Connect source to GitHub Actions for first native compile; then obtain a signed controlled Mac test environment. See README.md and docs/NATIVE-TESTS.md."
+  "nextStep": "Implement independent provider-crash/boot deny and DNS enforcement, then obtain a signed controlled Mac environment for activation and VPN/leak/lifecycle tests. See docs/NATIVE-TESTS.md.",
+  "macOSPolicyTestsPerArchitecture": 74,
+  "macOSXCTestCasesPerArchitecture": 4,
+  "repository": "https://github.com/kokumao/ClaudeNetworkGuard-macos",
+  "testedCommit": "969f13af49218db8fbee99209a45b89d60fa8404"
 }
