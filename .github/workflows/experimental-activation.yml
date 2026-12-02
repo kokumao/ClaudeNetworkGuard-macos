@@ -1,0 +1,41 @@
+name: Experimental activation without Apple account
+on:
+  push:
+    branches: [codex/experimental-activation-probe]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  activation:
+    name: Ad-hoc activation experiment on disposable Intel Mac
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Build unchanged production provider without account or signing
+        run: |
+          python3 scripts/generate_project.py
+          xcodebuild -project ClaudeNetworkGuard.xcodeproj -scheme ClaudeNetworkGuard \
+            -configuration Release -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO build > build-xcode-experiment.log 2>&1
+          python3 scripts/validate_bundle.py build/DerivedData/Build/Products/Release/ClaudeNetworkGuard.app
+      - name: Attempt local signing and activation with existing runner security settings
+        env:
+          CNG_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: python3 scripts/experimental_activation_probe.py
+      - name: Preserve evidence regardless of result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: experimental-activation-Intel
+          path: |
+            build/experimental-activation/
+            build-xcode-experiment.log
+          if-no-files-found: warn
+          retention-days: 7
