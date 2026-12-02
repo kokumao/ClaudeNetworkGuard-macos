@@ -1,0 +1,12 @@
+.DS_Store
+.build/
+build/
+DerivedData/
+Config/Signing.xcconfig
+*.xcuserstate
+xcuserdata/
+*.p12
+*.mobileprovision
+*.provisionprofile
+*.key
+node_modules/
