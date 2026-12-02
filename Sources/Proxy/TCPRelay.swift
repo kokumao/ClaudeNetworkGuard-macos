@@ -79,7 +79,9 @@ final class TCPRelay: GuardRelay {
         flow.readData { [weak self] data, error in
             guard let self else { return }
             self.queue.async {
-                guard !self.closed, self.permitted(), error == nil, let data else { self.cancel(); return }
+                guard !self.closed, self.permitted(), error == nil else { self.cancel(); return }
+                // A zero-length read is EOF; Objective-C may also represent it as nil.
+                let data = data ?? Data()
                 let eof = data.isEmpty
                 connection.send(content: eof ? nil : data, contentContext: eof ? .finalMessage : .defaultMessage,
                                      isComplete: true, completion: .contentProcessed { [weak self] error in
