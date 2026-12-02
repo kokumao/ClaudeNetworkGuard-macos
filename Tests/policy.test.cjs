@@ -158,3 +158,9 @@ test("control bytes in hostnames are rejected", () => assert.equal(P.decideMappe
 test("renamed Claude Desktop is recognised by its signing identifier", () => assert.equal(P.classifyIdentity({...identity("/Applications/Renamed.app"),signingIdentifier:"com.anthropic.claudefordesktop"}),"protected"));
 test("Claude Cowork app is in scope", () => assert.equal(P.classifyIdentity(identity("/Applications/Claude Cowork.app/Contents/MacOS/helper")),"protected"));
 test("Clauden app is in scope", () => assert.equal(P.classifyIdentity(identity("/Applications/Clauden.app/Contents/MacOS/Clauden")),"protected"));
+
+for (const country of ["XX", "ZZ", "EU", "QQ"]) {
+  test(`unassigned country ${country} is unverified and denied`, () => {
+    assert.equal(decide(config(), {...state(), country}).reason, "country_denied");
+  });
+}

@@ -1,13 +1,13 @@
 {
   "version": "0.2.0",
-  "status": "FINAL_CATALOG_CI_PENDING",
+  "status": "FINAL_MATRIX_CI_PENDING",
   "pullRequest": "https://github.com/kokumao/ClaudeNetworkGuard-macos/pull/2",
-  "localPolicyTests": 96,
+  "localPolicyTests": 100,
   "swiftTestCases": 20,
   "previousNativeRun": {
-    "id": 46959262963,
-    "head": "6a72f1bd4a98c9c00580d2b49acab8d9dc90a84d",
-    "coreTestsOnIntel": "PASS_18_XCTEST",
+    "id": 46960864852,
+    "head": "89987429485a2435ff40dacc1fbb8f4abec6eae6",
+    "coreTestsOnIntel": "PASS_20_XCTEST",
     "appCompileOnIntel": "PASS",
     "policyTestsOnIntel": 96
   },
