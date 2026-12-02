@@ -1,10 +1,10 @@
 {
   "requestedScope": "Complete macOS implementation so only signed native acceptance testing remains",
-  "sourcePreparation": "COMPLETE_PENDING_CI",
+  "sourcePreparation": "COMPLETE_PENDING_APPLE_SILICON_CI",
   "localPolicyTestsPassed": 100,
   "projectStructureValidation": "PASS",
-  "macOSCompilation": "Final country-validation revision pending matrix CI",
-  "githubActionsExecution": "PR 2 final security edge cases",
+  "macOSCompilation": "Production code PASS on Intel; updated Intel 15/ARM 26 matrix pending",
+  "githubActionsExecution": "Retry ARM build on standard macos-26; macos-15 remained unallocated",
   "systemExtensionActivation": "NOT_RUN",
   "nativeNetworkTests": "NOT_RUN",
   "productionProtectionReady": false,
@@ -13,11 +13,11 @@
     "Run persistent-routing crash/boot and VPN/DNS packet-capture acceptance tests on controlled Macs"
   ],
   "windowsInstallationChanged": false,
-  "nextStep": "Finish PR 2 CI on Intel/Apple Silicon, integrate the implementation, then perform only signed native acceptance tests. No production safety claim before those tests.",
+  "nextStep": "Finish the queued Apple Silicon CI, integrate PR 2, then sign/activate and execute native acceptance tests. No production safety claim.",
   "macOSPolicyTestsPerArchitecture": 100,
   "macOSXCTestCasesPerArchitecture": 20,
   "repository": "https://github.com/kokumao/ClaudeNetworkGuard-macos",
-  "testedCommit": null,
+  "testedCommit": "789c94ec81fc72b583c4b37c7edeafc13c077772",
   "implementationVersion": "0.2.0",
   "implementedMechanisms": [
     "OS-persistent per-app VPN profile with no disconnect/domain bypass",

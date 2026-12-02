@@ -2,585 +2,609 @@ TAP version 13
 # Subtest: valid pin and tunnel configuration
 ok 1 - valid pin and tunnel configuration
   ---
-  duration_ms: 2.7712
+  duration_ms: 2.2974
   type: 'test'
   ...
 # Subtest: invalid or non-public pin ""
 ok 2 - invalid or non-public pin ""
   ---
-  duration_ms: 0.1836
+  duration_ms: 0.1199
   type: 'test'
   ...
 # Subtest: invalid or non-public pin "RU"
 ok 3 - invalid or non-public pin "RU"
   ---
-  duration_ms: 0.0752
+  duration_ms: 0.054
   type: 'test'
   ...
 # Subtest: invalid or non-public pin "1.2.3"
 ok 4 - invalid or non-public pin "1.2.3"
   ---
-  duration_ms: 0.061
+  duration_ms: 0.049
   type: 'test'
   ...
 # Subtest: invalid or non-public pin "001.2.3.4"
 ok 5 - invalid or non-public pin "001.2.3.4"
   ---
-  duration_ms: 0.0896
+  duration_ms: 0.072
   type: 'test'
   ...
 # Subtest: invalid or non-public pin "256.1.1.1"
 ok 6 - invalid or non-public pin "256.1.1.1"
   ---
-  duration_ms: 0.0708
+  duration_ms: 0.0482
   type: 'test'
   ...
 # Subtest: invalid or non-public pin "127.0.0.1"
 ok 7 - invalid or non-public pin "127.0.0.1"
   ---
-  duration_ms: 0.0648
+  duration_ms: 0.0468
   type: 'test'
   ...
 # Subtest: invalid or non-public pin "10.0.0.1"
 ok 8 - invalid or non-public pin "10.0.0.1"
   ---
-  duration_ms: 0.0526
+  duration_ms: 0.0473
   type: 'test'
   ...
 # Subtest: invalid or non-public pin "172.16.0.1"
 ok 9 - invalid or non-public pin "172.16.0.1"
   ---
-  duration_ms: 0.0735
+  duration_ms: 0.0539
   type: 'test'
   ...
 # Subtest: invalid or non-public pin "192.168.1.1"
 ok 10 - invalid or non-public pin "192.168.1.1"
   ---
-  duration_ms: 0.1112
+  duration_ms: 0.0879
   type: 'test'
   ...
 # Subtest: invalid or non-public pin "100.64.0.1"
 ok 11 - invalid or non-public pin "100.64.0.1"
   ---
-  duration_ms: 0.0819
+  duration_ms: 0.0521
   type: 'test'
   ...
 # Subtest: invalid or non-public pin "169.254.1.1"
 ok 12 - invalid or non-public pin "169.254.1.1"
   ---
-  duration_ms: 0.0741
+  duration_ms: 0.0373
   type: 'test'
   ...
 # Subtest: invalid or non-public pin "224.0.0.1"
 ok 13 - invalid or non-public pin "224.0.0.1"
   ---
-  duration_ms: 0.0407
+  duration_ms: 0.0394
   type: 'test'
   ...
 # Subtest: invalid or non-public pin "203.0.113.1"
 ok 14 - invalid or non-public pin "203.0.113.1"
   ---
-  duration_ms: 0.029
+  duration_ms: 0.0274
   type: 'test'
   ...
 # Subtest: invalid or non-public pin "198.51.100.1"
 ok 15 - invalid or non-public pin "198.51.100.1"
   ---
-  duration_ms: 0.0262
+  duration_ms: 0.0251
   type: 'test'
   ...
 # Subtest: invalid or non-public pin "::1"
 ok 16 - invalid or non-public pin "::1"
   ---
-  duration_ms: 0.0247
+  duration_ms: 0.0413
   type: 'test'
   ...
 # Subtest: reject non-tunnel interface ""
 ok 17 - reject non-tunnel interface ""
   ---
-  duration_ms: 0.0643
+  duration_ms: 0.0413
   type: 'test'
   ...
 # Subtest: reject non-tunnel interface "en0"
 ok 18 - reject non-tunnel interface "en0"
   ---
-  duration_ms: 0.0226
+  duration_ms: 0.0207
   type: 'test'
   ...
 # Subtest: reject non-tunnel interface "lo0"
 ok 19 - reject non-tunnel interface "lo0"
   ---
-  duration_ms: 0.0206
+  duration_ms: 0.0268
   type: 'test'
   ...
 # Subtest: reject non-tunnel interface "utun"
 ok 20 - reject non-tunnel interface "utun"
   ---
-  duration_ms: 0.0434
+  duration_ms: 0.0158
   type: 'test'
   ...
 # Subtest: reject non-tunnel interface "utun1\\n"
 ok 21 - reject non-tunnel interface "utun1\\n"
   ---
-  duration_ms: 0.0217
+  duration_ms: 0.015
   type: 'test'
   ...
 # Subtest: reject non-tunnel interface "/dev/utun1"
 ok 22 - reject non-tunnel interface "/dev/utun1"
   ---
-  duration_ms: 0.0235
+  duration_ms: 0.0161
   type: 'test'
   ...
 # Subtest: interval tampering is rejected
 ok 23 - interval tampering is rejected
   ---
-  duration_ms: 0.0513
+  duration_ms: 0.0532
   type: 'test'
   ...
 # Subtest: cover /Applications/Claude.app/Contents/MacOS/Claude
 ok 24 - cover /Applications/Claude.app/Contents/MacOS/Claude
   ---
-  duration_ms: 0.2551
+  duration_ms: 0.2202
   type: 'test'
   ...
 # Subtest: cover /Applications/Claude Code.app/Contents/Helpers/helper
 ok 25 - cover /Applications/Claude Code.app/Contents/Helpers/helper
   ---
-  duration_ms: 0.1032
+  duration_ms: 0.0533
   type: 'test'
   ...
 # Subtest: cover /opt/homebrew/bin/claude
 ok 26 - cover /opt/homebrew/bin/claude
   ---
-  duration_ms: 0.1131
+  duration_ms: 0.084
   type: 'test'
   ...
 # Subtest: cover /opt/homebrew/bin/node
 ok 27 - cover /opt/homebrew/bin/node
   ---
-  duration_ms: 0.1387
+  duration_ms: 0.1254
   type: 'test'
   ...
 # Subtest: cover /usr/local/bin/bun
 ok 28 - cover /usr/local/bin/bun
   ---
-  duration_ms: 0.0681
+  duration_ms: 0.0843
   type: 'test'
   ...
 # Subtest: cover /usr/bin/python3
 ok 29 - cover /usr/bin/python3
   ---
-  duration_ms: 0.0309
+  duration_ms: 0.0219
   type: 'test'
   ...
 # Subtest: cover /opt/python/bin/python3.13
 ok 30 - cover /opt/python/bin/python3.13
   ---
-  duration_ms: 0.031
+  duration_ms: 0.0224
   type: 'test'
   ...
 # Subtest: cover /usr/local/bin/uv
 ok 31 - cover /usr/local/bin/uv
   ---
-  duration_ms: 0.0331
+  duration_ms: 0.0353
   type: 'test'
   ...
 # Subtest: cover /usr/local/bin/uvx
 ok 32 - cover /usr/local/bin/uvx
   ---
-  duration_ms: 0.0325
+  duration_ms: 0.0247
   type: 'test'
   ...
 # Subtest: cover /opt/bin/chroma-mcp
 ok 33 - cover /opt/bin/chroma-mcp
   ---
-  duration_ms: 0.0444
+  duration_ms: 0.0231
   type: 'test'
   ...
 # Subtest: cover /opt/bin/headroom
 ok 34 - cover /opt/bin/headroom
   ---
-  duration_ms: 0.0339
+  duration_ms: 0.028
   type: 'test'
   ...
 # Subtest: signed Anthropic helper outside app directory
 ok 35 - signed Anthropic helper outside app directory
   ---
-  duration_ms: 0.0783
+  duration_ms: 0.0514
   type: 'test'
   ...
 # Subtest: similar names are not automatically trusted as protected identities
 ok 36 - similar names are not automatically trusted as protected identities
   ---
-  duration_ms: 0.0369
+  duration_ms: 0.0323
   type: 'test'
   ...
 # Subtest: other identifiable programs are outside the discovery scope
 ok 37 - other identifiable programs are outside the discovery scope
   ---
-  duration_ms: 0.0478
+  duration_ms: 0.0352
   type: 'test'
   ...
 # Subtest: unresolved catalog identity undefined
 ok 38 - unresolved catalog identity undefined
   ---
-  duration_ms: 0.0322
+  duration_ms: 0.0255
   type: 'test'
   ...
 # Subtest: unresolved catalog identity {}
 ok 39 - unresolved catalog identity {}
   ---
-  duration_ms: 0.0224
+  duration_ms: 0.0181
   type: 'test'
   ...
 # Subtest: unresolved catalog identity {"resolved":true}
 ok 40 - unresolved catalog identity {"resolved":true}
   ---
-  duration_ms: 0.0441
+  duration_ms: 0.065
   type: 'test'
   ...
 # Subtest: unresolved catalog identity {"resolved":true,"path":"node"}
 ok 41 - unresolved catalog identity {"resolved":true,"path":"node"}
   ---
-  duration_ms: 0.0293
+  duration_ms: 0.0249
   type: 'test'
   ...
 # Subtest: unresolved catalog identity {"resolved":true,"path":"/tmp/a\\u0000node","signingIdentifier":""}
 ok 42 - unresolved catalog identity {"resolved":true,"path":"/tmp/a\\u0000node","signingIdentifier":""}
   ---
-  duration_ms: 0.0243
+  duration_ms: 0.0205
   type: 'test'
   ...
 # Subtest: verified TCP uses VPN
 ok 43 - verified TCP uses VPN
   ---
-  duration_ms: 0.2413
+  duration_ms: 0.1803
   type: 'test'
   ...
 # Subtest: binding to physical interface is denied even with healthy VPN
 ok 44 - binding to physical interface is denied even with healthy VPN
   ---
-  duration_ms: 0.0894
+  duration_ms: 0.065
   type: 'test'
   ...
 # Subtest: binding to another tunnel is denied
 ok 45 - binding to another tunnel is denied
   ---
-  duration_ms: 0.038
+  duration_ms: 0.0329
   type: 'test'
   ...
 # Subtest: binding to the selected tunnel is accepted
 ok 46 - binding to the selected tunnel is accepted
   ---
-  duration_ms: 0.0346
+  duration_ms: 0.0266
   type: 'test'
   ...
 # Subtest: an unresolved explicit binding is denied
 ok 47 - an unresolved explicit binding is denied
   ---
-  duration_ms: 0.0397
+  duration_ms: 0.0228
   type: 'test'
   ...
 # Subtest: loopback explicitly bound to lo0 needs a healthy lease
 ok 48 - loopback explicitly bound to lo0 needs a healthy lease
   ---
-  duration_ms: 0.0443
+  duration_ms: 0.0343
   type: 'test'
   ...
 # Subtest: no physical route is ever produced for a protected flow
 ok 49 - no physical route is ever produced for a protected flow
   ---
-  duration_ms: 0.1027
+  duration_ms: 0.0833
   type: 'test'
   ...
 # Subtest: literal loopback 127.0.0.1 requires current healthy lease
 ok 50 - literal loopback 127.0.0.1 requires current healthy lease
   ---
-  duration_ms: 0.0733
+  duration_ms: 0.0363
   type: 'test'
   ...
 # Subtest: literal loopback 127.4.3.2 requires current healthy lease
 ok 51 - literal loopback 127.4.3.2 requires current healthy lease
   ---
-  duration_ms: 0.0293
+  duration_ms: 0.0199
   type: 'test'
   ...
 # Subtest: literal loopback ::1 requires current healthy lease
 ok 52 - literal loopback ::1 requires current healthy lease
   ---
-  duration_ms: 0.0203
+  duration_ms: 0.0175
   type: 'test'
   ...
 # Subtest: deny offline
 ok 53 - deny offline
   ---
-  duration_ms: 0.6114
+  duration_ms: 0.4547
   type: 'test'
   ...
 # Subtest: deny different interface
 ok 54 - deny different interface
   ---
-  duration_ms: 0.0536
+  duration_ms: 0.0396
   type: 'test'
   ...
 # Subtest: deny invalid index
 ok 55 - deny invalid index
   ---
-  duration_ms: 0.0342
+  duration_ms: 0.026
   type: 'test'
   ...
 # Subtest: deny reused name
 ok 56 - deny reused name
   ---
-  duration_ms: 0.0307
+  duration_ms: 0.0238
   type: 'test'
   ...
 # Subtest: deny proof from other tunnel
 ok 57 - deny proof from other tunnel
   ---
-  duration_ms: 0.0308
+  duration_ms: 0.019
   type: 'test'
   ...
 # Subtest: deny wrong IP
 ok 58 - deny wrong IP
   ---
-  duration_ms: 0.0419
+  duration_ms: 0.0276
   type: 'test'
   ...
 # Subtest: deny country probe different exit
 ok 59 - deny country probe different exit
   ---
-  duration_ms: 0.055
+  duration_ms: 0.0244
   type: 'test'
   ...
 # Subtest: deny Russia
 ok 60 - deny Russia
   ---
-  duration_ms: 0.0294
+  duration_ms: 0.0215
   type: 'test'
   ...
 # Subtest: deny unknown country
 ok 61 - deny unknown country
   ---
-  duration_ms: 0.0301
+  duration_ms: 0.0186
   type: 'test'
   ...
 # Subtest: deny malformed country
 ok 62 - deny malformed country
   ---
-  duration_ms: 0.0329
+  duration_ms: 0.0261
   type: 'test'
   ...
 # Subtest: deny no lease
 ok 63 - deny no lease
   ---
-  duration_ms: 0.0418
+  duration_ms: 0.0426
   type: 'test'
   ...
 # Subtest: deny future lease
 ok 64 - deny future lease
   ---
-  duration_ms: 0.039
+  duration_ms: 0.0347
   type: 'test'
   ...
 # Subtest: deny NaN lease
 ok 65 - deny NaN lease
   ---
-  duration_ms: 0.0307
+  duration_ms: 0.0471
   type: 'test'
   ...
 # Subtest: deny infinite country time
 ok 66 - deny infinite country time
   ---
-  duration_ms: 0.0518
+  duration_ms: 0.0389
   type: 'test'
   ...
 # Subtest: deny missing country time
 ok 67 - deny missing country time
   ---
-  duration_ms: 0.0302
+  duration_ms: 0.0729
   type: 'test'
   ...
 # Subtest: lease expiry uses a strict deadline
 ok 68 - lease expiry uses a strict deadline
   ---
-  duration_ms: 0.071
+  duration_ms: 0.0797
   type: 'test'
   ...
 # Subtest: country proof has an independent deadline
 ok 69 - country proof has an independent deadline
   ---
-  duration_ms: 0.09
+  duration_ms: 0.0372
   type: 'test'
   ...
 # Subtest: negative, missing and nonfinite time fail closed
 ok 70 - negative, missing and nonfinite time fail closed
   ---
-  duration_ms: 0.0728
+  duration_ms: 0.0428
   type: 'test'
   ...
 # Subtest: protected UDP/QUIC is denied even with VPN
 ok 71 - protected UDP/QUIC is denied even with VPN
   ---
-  duration_ms: 0.0415
+  duration_ms: 0.0356
   type: 'test'
   ...
 # Subtest: unknown and empty endpoints fail closed
 ok 72 - unknown and empty endpoints fail closed
   ---
-  duration_ms: 0.0779
+  duration_ms: 0.0569
   type: 'test'
   ...
 # Subtest: lease and reconnect transitions reuse the actual policy
 ok 73 - lease and reconnect transitions reuse the actual policy
   ---
-  duration_ms: 0.055
+  duration_ms: 0.0394
   type: 'test'
   ...
 # Subtest: policy also loads as a global in a JavaScriptCore-like context
 ok 74 - policy also loads as a global in a JavaScriptCore-like context
   ---
-  duration_ms: 1.9294
+  duration_ms: 1.589
   type: 'test'
   ...
 # Subtest: legacy transparent configuration cannot be accepted
 ok 75 - legacy transparent configuration cannot be accepted
   ---
-  duration_ms: 0.076
+  duration_ms: 0.0489
   type: 'test'
   ...
 # Subtest: resolver must be numeric and public: localhost
 ok 76 - resolver must be numeric and public: localhost
   ---
-  duration_ms: 0.0379
+  duration_ms: 0.5602
   type: 'test'
   ...
 # Subtest: resolver must be numeric and public: 127.0.0.1
 ok 77 - resolver must be numeric and public: 127.0.0.1
   ---
-  duration_ms: 0.0672
+  duration_ms: 0.0215
   type: 'test'
   ...
 # Subtest: resolver must be numeric and public: 10.0.0.1
 ok 78 - resolver must be numeric and public: 10.0.0.1
   ---
-  duration_ms: 0.02
+  duration_ms: 0.0133
   type: 'test'
   ...
 # Subtest: resolver must be numeric and public: ::1
 ok 79 - resolver must be numeric and public: ::1
   ---
-  duration_ms: 0.015
+  duration_ms: 0.0115
   type: 'test'
   ...
 # Subtest: resolver must be numeric and public: 
 ok 80 - resolver must be numeric and public: 
   ---
-  duration_ms: 0.0151
+  duration_ms: 0.0136
   type: 'test'
   ...
 # Subtest: tcp DNS uses VPN while lease is valid
 ok 81 - tcp DNS uses VPN while lease is valid
   ---
-  duration_ms: 0.0997
+  duration_ms: 0.0505
   type: 'test'
   ...
 # Subtest: udp DNS uses VPN while lease is valid
 ok 82 - udp DNS uses VPN while lease is valid
   ---
-  duration_ms: 0.042
+  duration_ms: 0.0199
   type: 'test'
   ...
 # Subtest: reject invalid mapped port 0
 ok 83 - reject invalid mapped port 0
   ---
-  duration_ms: 0.0341
+  duration_ms: 0.0217
   type: 'test'
   ...
 # Subtest: reject invalid mapped port 65536
 ok 84 - reject invalid mapped port 65536
   ---
-  duration_ms: 0.0167
+  duration_ms: 0.0134
   type: 'test'
   ...
 # Subtest: reject invalid mapped port -1
 ok 85 - reject invalid mapped port -1
   ---
-  duration_ms: 0.0164
+  duration_ms: 0.0121
   type: 'test'
   ...
 # Subtest: reject invalid mapped port null
 ok 86 - reject invalid mapped port null
   ---
-  duration_ms: 0.0199
+  duration_ms: 0.0153
   type: 'test'
   ...
 # Subtest: reject invalid mapped port undefined
 ok 87 - reject invalid mapped port undefined
   ---
-  duration_ms: 0.0159
+  duration_ms: 0.0124
   type: 'test'
   ...
 # Subtest: reject invalid mapped port 443
 ok 88 - reject invalid mapped port 443
   ---
-  duration_ms: 0.0148
+  duration_ms: 0.0118
   type: 'test'
   ...
 # Subtest: reject invalid mapped port NaN
 ok 89 - reject invalid mapped port NaN
   ---
-  duration_ms: 0.0154
+  duration_ms: 0.0127
   type: 'test'
   ...
 # Subtest: reject invalid mapped port Infinity
 ok 90 - reject invalid mapped port Infinity
   ---
-  duration_ms: 0.0158
+  duration_ms: 0.0118
   type: 'test'
   ...
 # Subtest: mapped helpers and DNS cannot obtain a bypass verdict
 ok 91 - mapped helpers and DNS cannot obtain a bypass verdict
   ---
-  duration_ms: 0.1419
+  duration_ms: 0.0853
   type: 'test'
   ...
 # Subtest: unrecognised network protocols are denied
 ok 92 - unrecognised network protocols are denied
   ---
-  duration_ms: 0.0319
+  duration_ms: 0.0235
   type: 'test'
   ...
 # Subtest: control bytes in hostnames are rejected
 ok 93 - control bytes in hostnames are rejected
   ---
-  duration_ms: 0.0285
+  duration_ms: 0.0191
   type: 'test'
   ...
 # Subtest: renamed Claude Desktop is recognised by its signing identifier
 ok 94 - renamed Claude Desktop is recognised by its signing identifier
   ---
-  duration_ms: 0.0341
+  duration_ms: 0.0209
   type: 'test'
   ...
 # Subtest: Claude Cowork app is in scope
 ok 95 - Claude Cowork app is in scope
   ---
-  duration_ms: 0.0225
+  duration_ms: 0.016
   type: 'test'
   ...
 # Subtest: Clauden app is in scope
 ok 96 - Clauden app is in scope
   ---
-  duration_ms: 0.0196
+  duration_ms: 0.0149
   type: 'test'
   ...
-1..96
-# tests 96
+# Subtest: unassigned country XX is unverified and denied
+ok 97 - unassigned country XX is unverified and denied
+  ---
+  duration_ms: 0.0208
+  type: 'test'
+  ...
+# Subtest: unassigned country ZZ is unverified and denied
+ok 98 - unassigned country ZZ is unverified and denied
+  ---
+  duration_ms: 0.0144
+  type: 'test'
+  ...
+# Subtest: unassigned country EU is unverified and denied
+ok 99 - unassigned country EU is unverified and denied
+  ---
+  duration_ms: 0.013
+  type: 'test'
+  ...
+# Subtest: unassigned country QQ is unverified and denied
+ok 100 - unassigned country QQ is unverified and denied
+  ---
+  duration_ms: 0.0128
+  type: 'test'
+  ...
+1..100
+# tests 100
 # suites 0
-# pass 96
+# pass 100
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 119.7698
+# duration_ms 94.2729

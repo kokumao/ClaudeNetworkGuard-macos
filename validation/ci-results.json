@@ -1,20 +1,31 @@
 {
   "version": "0.2.0",
-  "status": "FINAL_MATRIX_CI_PENDING",
+  "status": "ARM_MACOS_26_MATRIX_PENDING",
   "pullRequest": "https://github.com/kokumao/ClaudeNetworkGuard-macos/pull/2",
   "localPolicyTests": 100,
   "swiftTestCases": 20,
-  "previousNativeRun": {
-    "id": 46960864852,
-    "head": "89987429485a2435ff40dacc1fbb8f4abec6eae6",
-    "coreTestsOnIntel": "PASS_20_XCTEST",
-    "appCompileOnIntel": "PASS",
-    "policyTestsOnIntel": 96
-  },
   "independentCrashAndBootDeny": "IMPLEMENTED_OS_PER_APP_PROFILE_NATIVE_TEST_PENDING",
   "dnsEnforcement": "IMPLEMENTED_NUMERIC_VPN_BOUND_FORWARDER_NATIVE_TEST_PENDING",
   "systemExtensionActivation": "NOT_RUN",
   "vpnAndDNSLeakTests": "NOT_RUN",
   "releaseReady": false,
-  "windowsInstallationChanged": false
+  "windowsInstallationChanged": false,
+  "testedCommit": "789c94ec81fc72b583c4b37c7edeafc13c077772",
+  "intel": {
+    "status": "PASS",
+    "policyTests": 100,
+    "swiftXCTestCases": 20,
+    "unsignedAppAndExtension": "PASS",
+    "bundleValidation": "PASS",
+    "jobId": 143756185033
+  },
+  "appleSilicon": {
+    "status": "QUEUED_ON_15_RUNNER_REPLACED_BY_26",
+    "note": "Retry uses another standard free runner; production code unchanged"
+  },
+  "previousWorkflowRun": {
+    "id": 46963046467,
+    "url": "https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46963046467",
+    "attempt": 2
+  }
 }
