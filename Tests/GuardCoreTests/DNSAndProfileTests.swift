@@ -128,4 +128,22 @@ final class DNSAndProfileTests: XCTestCase {
         let result = AppCatalog.scan(policy: try PolicyEngine(), hostBundleID: "org.example.ClaudeNetworkGuard", extraPaths: [file.path], includeDefaultRoots: false)
         XCTAssertTrue(result.targets.isEmpty); XCTAssertEqual(result.unresolved, [file.path])
     }
+    func testCatalogDoesNotLoseProtectedAliasAfterUnrelatedPath() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let link = directory.appendingPathComponent("node")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: URL(fileURLWithPath: "/usr/bin/true"))
+        let result = AppCatalog.scan(policy: try PolicyEngine(), hostBundleID: "org.example.ClaudeNetworkGuard",
+            extraPaths: ["/usr/bin/true", link.path], includeDefaultRoots: false)
+        XCTAssertEqual(result.targets.count, 1)
+        XCTAssertTrue(result.unresolved.isEmpty)
+    }
+    func testCatalogRejectsMissingExplicitPath() throws {
+        let missing = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).path
+        let result = AppCatalog.scan(policy: try PolicyEngine(), hostBundleID: "org.example.ClaudeNetworkGuard",
+            extraPaths: [missing], includeDefaultRoots: false)
+        XCTAssertEqual(result.unresolved, [missing])
+        XCTAssertTrue(result.targets.isEmpty)
+    }
 }

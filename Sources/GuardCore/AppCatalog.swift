@@ -52,11 +52,10 @@ enum AppCatalog {
         var result = CatalogResult(), seen = Set<String>(), ids = Set<String>(), hostIDs = Set<String>(), examined = 0
         func inspect(_ original: URL, toolHost: Bool = false) {
             let url = original.resolvingSymlinksInPath()
-            guard seen.insert(url.path).inserted else { return }
             let identity: [String: Any] = ["resolved": true, "path": original.path]
             let protected = policy.classify(identity) == "protected"
             let isApp = original.pathExtension.lowercased() == "app"
-            guard protected || isApp || toolHost else { return }
+            guard protected || isApp || toolHost, seen.insert(url.path).inserted else { return }
             if !isApp {
                 guard fm.isExecutableFile(atPath: url.path),
                       let handle = try? FileHandle(forReadingFrom: url) else { return }
@@ -82,11 +81,14 @@ enum AppCatalog {
                 inspect(URL(fileURLWithPath: path), toolHost: true)
             }
         }
+        for path in extraPaths where !fm.fileExists(atPath: path) { result.unresolved.append(path) }
         for root in roots where fm.fileExists(atPath: root.path) {
             var directory: ObjCBool = false
             if fm.fileExists(atPath: root.path, isDirectory: &directory), !directory.boolValue { inspect(root); continue }
             if root.pathExtension.lowercased() == "app" { inspect(root) }
-            guard let enumerator = fm.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey, .isDirectoryKey], options: [], errorHandler: { _, _ in true }) else { continue }
+            guard let enumerator = fm.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey, .isDirectoryKey], options: [], errorHandler: { url, _ in
+                result.unresolved.append(url.path); return true
+            }) else { result.unresolved.append(root.path); continue }
             for case let url as URL in enumerator {
                 examined += 1
                 if examined > 100_000 { result.truncated = true; break }

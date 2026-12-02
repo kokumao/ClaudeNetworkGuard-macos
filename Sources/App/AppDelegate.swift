@@ -161,7 +161,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, OSSystemExtensionReque
         guard let demand = manager.onDemandRules, !demand.isEmpty, demand.allSatisfy({ $0.action == .connect }) else {
             throw GuardError.message("Системные правила допускают обход VPN. Запуск запрещён.")
         }
-        let rules = manager.appRules ?? []
+        let rules = manager.appRules
         for target in catalog.targets {
             let requirement = try PerAppProfile.identifierRequirement(target.signingIdentifier)
             guard rules.contains(where: {
