@@ -26,7 +26,7 @@ def validate():
             with path.open("rb") as source:
                 counts[path.name] = plistlib.load(source)
     require(counts["Proxy-Info.plist"]["NetworkExtension"]["NEProviderClasses"] == {
-        "com.apple.networkextension.app-proxy": "$(PRODUCT_MODULE_NAME).TransparentProxy"}, "Incorrect provider entry point")
+        "com.apple.networkextension.app-proxy": "$(PRODUCT_MODULE_NAME).ManagedAppProxy"}, "Incorrect provider entry point")
     require(counts["App.entitlements"]["com.apple.developer.system-extension.install"] is True, "Host missing system-extension entitlement")
     for name in ["App.entitlements", "Proxy.entitlements"]:
         require(counts[name]["com.apple.developer.networking.networkextension"] == ["app-proxy-provider-systemextension"], "Wrong Network Extension entitlement")
@@ -61,7 +61,7 @@ def validate():
     require("pull_request_target:" not in workflow, "Do not run untrusted code with elevated workflow access")
     for path in ROOT.rglob("*"):
         if path.is_file() and not any(p in path.parts for p in [".git", ".build", "build", "__pycache__"]):
-            require(path.suffix not in [".p12", ".key", ".mobileprovision", ".provisionprofile"], "Signing secret present")
+            require(path.suffix not in [".p12", ".key", ".mobileprovision", ".provisionprofile", ".mobileconfig"], "Signing secret or personal generated profile present")
     print(f"PASS: project graph, {len(source_files)} Swift files, plists/entitlements, embed, scheme, policy resources, CI matrix and signing-secret exclusions")
 
 

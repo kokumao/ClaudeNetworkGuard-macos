@@ -2,7 +2,7 @@ import Foundation
 import Network
 import NetworkExtension
 
-final class TransparentProxy: NETransparentProxyProvider {
+final class ManagedAppProxy: NEAppProxyProvider {
     private let queue = DispatchQueue(label: "ClaudeNetworkGuard.provider")
     private let interfaces = Interfaces()
     private var policy: PolicyEngine?
@@ -12,7 +12,7 @@ final class TransparentProxy: NETransparentProxyProvider {
     private var generation = UUID()
     private var timers = [DispatchSourceTimer]()
     private var probes = [HTTPSProbe]()
-    private var relays: [UUID: TCPRelay] = [:]
+    private var relays: [UUID: GuardRelay] = [:]
     private var stopped = true
     private var denied: UInt64 = 0
     private var lastProbeError = "not_verified"
@@ -26,6 +26,9 @@ final class TransparentProxy: NETransparentProxyProvider {
                     throw GuardError.message("Configuration missing")
                 }
                 let config = try JSONDecoder().decode(GuardConfiguration.self, from: Data(json.utf8))
+                guard self.routingMethod == .sourceApplication else {
+                    throw GuardError.message("Persistent per-app routing required; transparent routing is refused")
+                }
                 guard policy.call("validateConfiguration", [config.dictionary])["valid"] as? Bool == true else {
                     throw GuardError.message("Configuration rejected by policy")
                 }
@@ -34,16 +37,18 @@ final class TransparentProxy: NETransparentProxyProvider {
                     throw GuardError.message("Development test opt-in required; see README")
                 }
                 self.policy = policy; self.config = config; self.stopped = false
-                let settings = NETransparentProxyNetworkSettings(tunnelRemoteAddress: "127.0.0.1")
-                settings.includedNetworkRules = [
-                    NENetworkRule(remoteNetwork: nil, remotePrefix: 0, localNetwork: nil,
-                        localPrefix: 0, protocol: .any, direction: .outbound),
-                    NENetworkRule(remoteNetwork: NWHostEndpoint(hostname: "127.0.0.1", port: "0"), remotePrefix: 8,
-                        localNetwork: nil, localPrefix: 0, protocol: .any, direction: .outbound),
-                    NENetworkRule(remoteNetwork: NWHostEndpoint(hostname: "::1", port: "0"), remotePrefix: 128,
-                        localNetwork: nil, localPrefix: 0, protocol: .any, direction: .outbound)
-                ]
-                settings.excludedNetworkRules = []
+                let settings = NETunnelNetworkSettings(tunnelRemoteAddress: "127.0.0.1")
+                let dns = NEDNSSettings(servers: [config.dnsServerIPv4])
+                dns.matchDomains = [""]; dns.matchDomainsNoSearch = true
+                if #available(macOS 26.0, *) {
+                    // This is the documented macOS 26 allowFailover property. Use its
+                    // Objective-C accessor so older supported Xcode SDKs can build this target.
+                    guard dns.responds(to: NSSelectorFromString("setAllowFailover:")) else {
+                        throw GuardError.message("System DNS failover control unavailable")
+                    }
+                    dns.setValue(false, forKey: "allowFailover")
+                }
+                settings.dnsSettings = dns
                 self.setTunnelNetworkSettings(settings) { error in
                     self.queue.async {
                         if let error { self.stopped = true; completionHandler(error); return }
@@ -70,39 +75,47 @@ final class TransparentProxy: NETransparentProxyProvider {
     override func wake() { queue.async { self.invalidate("wake"); self.interfaceChanged(); self.probe() } }
 
     override func handleNewFlow(_ flow: NEAppProxyFlow) -> Bool {
-        let identity = FlowIdentity.resolve(flow)
         return queue.sync {
-            if policy?.classify(identity) == "other" { return false }
-            guard !stopped, relays.count < 1024, let policy, let config,
-                  let tcp = flow as? NEAppProxyTCPFlow,
-                  let endpoint = tcp.remoteEndpoint as? NWHostEndpoint,
-                  let port = UInt16(endpoint.port).flatMap({ Network.NWEndpoint.Port(rawValue: $0) }) else {
+            guard !stopped, relays.count < 1024, let policy, let config else {
                 deny(flow); return true
             }
             refreshInterface()
             let boundName = flow.networkInterface.map { String(cString: nw_interface_get_name($0)) } ?? ""
-            let decision = policy.call("decideFlow", [config.dictionary, state, ContinuousClock.seconds,
-                identity, ["transport": "tcp", "host": endpoint.hostname,
+            let generation = self.generation
+            let permitted: () -> Bool = { [weak self] in
+                guard let self, self.generation == generation else { return false }
+                return self.healthy()
+            }
+            let ended: (UUID) -> Void = { [weak self] id in self?.relays.removeValue(forKey: id) }
+            if let udp = flow as? NEAppProxyUDPFlow {
+                let decision = policy.call("decideMappedFlow", [config.dictionary, state, ContinuousClock.seconds,
+                    ["transport": "udp", "host": config.dnsServerIPv4, "port": 53,
+                     "isBound": flow.isBound, "boundInterface": boundName]])
+                guard decision["route"] as? String == "vpn_dns", let selected = interfaces.selected(config.interfaceName) else { deny(flow); return true }
+                let relay = DNSUDPRelay(flow: udp, interface: selected.interface, server: config.dnsServerIPv4,
+                                        queue: queue, permitted: permitted, ended: ended)
+                relays[relay.id] = relay; queue.async { relay.start() }; return true
+            }
+            guard let tcp = flow as? NEAppProxyTCPFlow, let endpoint = tcp.remoteEndpoint as? NWHostEndpoint,
+                  let number = UInt16(endpoint.port), let port = Network.NWEndpoint.Port(rawValue: number) else { deny(flow); return true }
+            let decision = policy.call("decideMappedFlow", [config.dictionary, state, ContinuousClock.seconds,
+                ["transport": "tcp", "host": endpoint.hostname, "port": Int(number),
                            "isBound": flow.isBound, "boundInterface": boundName]])
             let route = decision["route"] as? String
-            guard route == "vpn" || route == "loopback" else { deny(flow); return true }
+            guard route == "vpn" || route == "loopback" || route == "vpn_dns" else { deny(flow); return true }
             let selected = interfaces.selected(config.interfaceName)
             guard route == "loopback" || selected != nil else { deny(flow); return true }
             // A relay belongs to a single interface generation, including loopback relays.
-            let generation = self.generation
-            let relay = TCPRelay(flow: tcp, host: endpoint.hostname, port: port,
-                interface: route == "vpn" ? selected?.interface : nil, queue: queue,
-                permitted: { [weak self] in
-                    guard let self, self.generation == generation else { return false }
-                    return self.healthy()
-                }, ended: { [weak self] id in self?.relays.removeValue(forKey: id) })
+            let relay = TCPRelay(flow: tcp, host: route == "vpn_dns" ? config.dnsServerIPv4 : endpoint.hostname,
+                port: port, interface: route == "loopback" ? nil : selected?.interface,
+                dnsServer: config.dnsServerIPv4, queue: queue, permitted: permitted, ended: ended)
             relays[relay.id] = relay
             queue.async { relay.start() }
             return true
         }
     }
-    // NEAppProxyProvider's default handleNewUDPFlow forwards to handleNewFlow.
-    // That path consumes and closes protected UDP/QUIC flows, never returning false.
+    // Default UDP dispatch reaches handleNewFlow. DNSUDPRelay checks the actual destination
+    // of every datagram; UDP/QUIC on other ports is consumed and closed before forwarding.
     override func handleAppMessage(_ messageData: Data, completionHandler: ((Data?) -> Void)? = nil) {
         queue.async {
             guard messageData == Data("status".utf8), let config = self.config else {
@@ -113,6 +126,7 @@ final class TransparentProxy: NETransparentProxyProvider {
             let payload: [String: Any] = ["developmentBuild": true,
                 "state": result["allowed"] as? Bool == true ? "VPN_ONLY_DEVELOPMENT" : "BLOCKED",
                 "reason": result["reason"] ?? "not_verified", "probeError": self.lastProbeError,
+                "routingMode": "per-app", "dnsServer": config.dnsServerIPv4,
                 "interface": config.interfaceName, "publicIP": self.state["publicIP"] ?? "",
                 "country": self.state["country"] ?? "", "activeConnections": self.relays.count,
                 "deniedFlows": self.denied, "nativeReleaseGatesPassed": false]
@@ -191,7 +205,7 @@ final class TransparentProxy: NETransparentProxyProvider {
             if self.healthy() { self.lastProbeError = "" }
             else { self.invalidate("proof_rejected") }
         }
-        ipProbe.get(host: "api.ipify.org", path: "/?format=json", interface: selected.interface) { received("ip", $0) }
-        countryProbe.get(host: "api.country.is", path: "/", interface: selected.interface) { received("country", $0) }
+        ipProbe.get(host: "api.ipify.org", path: "/?format=json", interface: selected.interface, dnsServer: config.dnsServerIPv4) { received("ip", $0) }
+        countryProbe.get(host: "api.country.is", path: "/", interface: selected.interface, dnsServer: config.dnsServerIPv4) { received("country", $0) }
     }
 }

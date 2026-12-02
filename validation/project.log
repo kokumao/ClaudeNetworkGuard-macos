@@ -1,1 +1,1 @@
-PASS: project graph, 10 Swift files, plists/entitlements, embed, scheme, policy resources, CI matrix and signing-secret exclusions
+PASS: project graph, 15 Swift files, plists/entitlements, embed, scheme, policy resources, CI matrix and signing-secret exclusions

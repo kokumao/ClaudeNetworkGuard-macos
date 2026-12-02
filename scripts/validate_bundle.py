@@ -23,7 +23,7 @@ def validate(app):
     with (extension / "Contents/Info.plist").open("rb") as source:
         info = plistlib.load(source)
     assert extension.stem == info["CFBundleIdentifier"], "Extension filename must match its bundle identifier"
-    assert info["NetworkExtension"]["NEProviderClasses"]["com.apple.networkextension.app-proxy"] == "ClaudeNetworkGuardProxy.TransparentProxy"
+    assert info["NetworkExtension"]["NEProviderClasses"]["com.apple.networkextension.app-proxy"] == "ClaudeNetworkGuardProxy.ManagedAppProxy"
     print("PASS: built host and embedded extension, entry point and production policy bytes. Native activation/leak tests NOT RUN.")
 
 

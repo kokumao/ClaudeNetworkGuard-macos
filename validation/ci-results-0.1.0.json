@@ -1,0 +1,48 @@
+{
+  "repository": "https://github.com/kokumao/ClaudeNetworkGuard-macos",
+  "status": "PASS_UNSIGNED_BUILD_AND_UNIT_TESTS",
+  "testedCommit": "969f13af49218db8fbee99209a45b89d60fa8404",
+  "workflowRun": {
+    "id": 46946903776,
+    "url": "https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46946903776",
+    "conclusion": "success"
+  },
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "policyTestsPerArchitecture": 74,
+  "xctestCasesPerArchitecture": 4,
+  "checked": [
+    "Production JavaScript policy",
+    "Swift/JavaScriptCore bridge and bounded HTTP parser",
+    "Xcode project and entitlements structure",
+    "Native app and embedded system extension compilation",
+    "Built bundle entry point and production policy bytes"
+  ],
+  "fixedCompilerError": "Qualified Network.NWEndpoint to avoid a collision with NetworkExtension.NWEndpoint",
+  "artifacts": [
+    {
+      "id": 15642932539,
+      "name": "macos-UNSIGNED-DEVELOPMENT-arm64",
+      "sha256": "sha256:49f4384968fe3d4e4754c706a61b0d1c56ad919c967e90f1752f191ee86e13d8",
+      "url": "https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46946903776/artifacts/15642932539",
+      "expiresAt": "2026-12-09T19:06:05Z"
+    },
+    {
+      "id": 15640683866,
+      "name": "macos-UNSIGNED-DEVELOPMENT-x86_64",
+      "sha256": "sha256:ecc4cf907b2d6c0d1734ab7889101b9128d0ada224b8046112d28be9029480a9",
+      "url": "https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46946903776/artifacts/15640683866",
+      "expiresAt": "2026-12-09T19:09:00Z"
+    }
+  ],
+  "downloadedArmArchiveInspection": "PASS: host and extension are arm64 Mach-O and contain the exact tested policy",
+  "signatures": "NOT_SIGNED",
+  "systemExtensionActivation": "NOT_RUN",
+  "vpnAndDNSLeakTests": "NOT_RUN",
+  "independentCrashAndBootDeny": "NOT_IMPLEMENTED",
+  "dnsEnforcement": "NOT_IMPLEMENTED",
+  "releaseReady": false,
+  "windowsInstallationChanged": false
+}

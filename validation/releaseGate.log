@@ -3,6 +3,8 @@ Native tests have not been independently reviewed
 Reviewer missing
 Source digest missing
 Both architectures require native evidence
+Open gate: persistent_system_profile_and_tools
+Open gate: dns_bootstrap_and_hostname_resolution
 Open gate: signed_build_and_activation
 Open gate: protected_process_coverage
 Open gate: vpn_drop_existing_flows
@@ -14,3 +16,4 @@ Open gate: sleep_wake_reconnect
 Open gate: ip_country_probe_failures
 Open gate: loopback_udp_and_identity
 Open gate: coexistence_and_removal
+Open gate: native_swift_tests_on_arm64

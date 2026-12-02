@@ -5,6 +5,6 @@ let package = Package(
     products: [.library(name: "GuardCore", targets: ["GuardCore"])],
     targets: [
         .target(name: "GuardCore", resources: [.copy("Resources/guard-policy.js")],
-                linkerSettings: [.linkedFramework("JavaScriptCore")]),
+                linkerSettings: [.linkedFramework("JavaScriptCore"), .linkedFramework("Security")]),
         .testTarget(name: "GuardCoreTests", dependencies: ["GuardCore"], path: "Tests/GuardCoreTests")
     ])

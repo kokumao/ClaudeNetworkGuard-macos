@@ -16,7 +16,7 @@ def package(target):
                    and p.name != "Signing.xcconfig")
     hashes = {}
     for path in files:
-        if path.suffix in [".p12", ".key", ".mobileprovision", ".provisionprofile"]: raise ValueError("Signing secret in source tree")
+        if path.suffix in [".p12", ".key", ".mobileprovision", ".provisionprofile", ".mobileconfig"]: raise ValueError("Signing secret or generated personal profile in source tree")
         hashes[path.relative_to(ROOT).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
     target.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:

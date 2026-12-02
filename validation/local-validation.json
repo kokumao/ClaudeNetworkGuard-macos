@@ -1,12 +1,12 @@
 {
-  "generatedAtUTC": "2026-12-02T18:34:43.229815+00:00",
+  "generatedAtUTC": "2026-12-02T21:06:55.848442+00:00",
   "executionPlatform": "win32",
   "checks": {
     "policy": {
       "status": "PASS",
       "exitCode": 0,
-      "tests": 74,
-      "pass": 74,
+      "tests": 100,
+      "pass": 100,
       "fail": 0,
       "skipped": 0
     },
@@ -27,10 +27,9 @@
   "systemExtensionActivation": "NOT_RUN",
   "nativeLeakTests": "NOT_RUN",
   "releaseReady": false,
-  "knownOpenRequirements": [
-    "Independent deny when provider is stopped or crashes",
-    "Before-login traffic barrier",
-    "DNS path enforcement",
-    "Full native flow/process/loopback coverage"
+  "nativeAcceptancePending": [
+    "Persistent per-app rules during provider crash and boot",
+    "VPN-bound DNS and no resolver fallback",
+    "Signed activation, process coverage, sleep/wake and third-party VPN coexistence"
   ]
 }

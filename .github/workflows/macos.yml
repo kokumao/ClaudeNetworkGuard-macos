@@ -1,8 +1,5 @@
-name: macOS source and unsigned build
+name: Native macOS architecture tests
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 defaults:
   run:
@@ -19,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-15
+          - runner: macos-26
             arch: arm64
           - runner: macos-15-intel
             arch: x86_64
@@ -37,6 +34,7 @@ jobs:
           swift --version >> build/environment.txt
           node --version >> build/environment.txt
           uname -m >> build/environment.txt
+          test "$(uname -m)" = "${{ matrix.arch }}"
       - name: Test production policy without network access
         run: node --test --test-reporter=tap Tests/policy.test.cjs | tee build/policy.tap
       - name: Generate and validate project structure

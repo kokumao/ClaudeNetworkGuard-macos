@@ -1,48 +1,81 @@
 {
-  "repository": "https://github.com/kokumao/ClaudeNetworkGuard-macos",
-  "status": "PASS_UNSIGNED_BUILD_AND_UNIT_TESTS",
-  "testedCommit": "969f13af49218db8fbee99209a45b89d60fa8404",
+  "version": "0.2.0",
+  "status": "UNSIGNED_BUILDS_PASS_NATIVE_ACCEPTANCE_PENDING",
+  "sourceImplementationComplete": true,
+  "testedCommit": "45acbaee51fefa88b4d120a61ac3b81c0c70ef6d",
   "workflowRun": {
-    "id": 46946903776,
-    "url": "https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46946903776",
+    "id": 46970832371,
+    "url": "https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46970832371",
     "conclusion": "success"
   },
-  "architectures": [
-    "arm64",
-    "x86_64"
-  ],
-  "policyTestsPerArchitecture": 74,
-  "xctestCasesPerArchitecture": 4,
-  "checked": [
-    "Production JavaScript policy",
-    "Swift/JavaScriptCore bridge and bounded HTTP parser",
-    "Xcode project and entitlements structure",
-    "Native app and embedded system extension compilation",
-    "Built bundle entry point and production policy bytes"
-  ],
-  "fixedCompilerError": "Qualified Network.NWEndpoint to avoid a collision with NetworkExtension.NWEndpoint",
-  "artifacts": [
+  "builds": [
     {
-      "id": 15642932539,
-      "name": "macos-UNSIGNED-DEVELOPMENT-arm64",
-      "sha256": "sha256:49f4384968fe3d4e4754c706a61b0d1c56ad919c967e90f1752f191ee86e13d8",
-      "url": "https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46946903776/artifacts/15642932539",
-      "expiresAt": "2026-12-09T19:06:05Z"
+      "target": "x86_64",
+      "host": "x86_64",
+      "unsignedAppAndExtension": "PASS",
+      "bundleValidation": "PASS",
+      "jobId": 143784681274
     },
     {
-      "id": 15640683866,
-      "name": "macos-UNSIGNED-DEVELOPMENT-x86_64",
-      "sha256": "sha256:ecc4cf907b2d6c0d1734ab7889101b9128d0ada224b8046112d28be9029480a9",
-      "url": "https://github.com/kokumao/ClaudeNetworkGuard-macos/actions/runs/46946903776/artifacts/15640683866",
-      "expiresAt": "2026-12-09T19:09:00Z"
+      "target": "arm64",
+      "host": "x86_64",
+      "method": "Cross-compiled on Intel; not executed on ARM",
+      "unsignedAppAndExtension": "PASS",
+      "bundleValidation": "PASS",
+      "jobId": 143784680457
     }
   ],
-  "downloadedArmArchiveInspection": "PASS: host and extension are arm64 Mach-O and contain the exact tested policy",
-  "signatures": "NOT_SIGNED",
+  "runtimeTests": {
+    "host": "x86_64",
+    "platform": "macOS",
+    "productionPolicyTests": 100,
+    "swiftAndJavaScriptCoreTests": 20,
+    "status": "PASS"
+  },
+  "nativeARMRuntimeTests": "NOT_RUN_RUNNER_UNAVAILABLE",
+  "nativeARMWorkflow": ".github/workflows/macos.yml (manual, actual architecture checked)",
+  "nativeARMAttempts": [
+    {
+      "run": 46963046467,
+      "runner": "macos-15",
+      "result": "Cancelled before runner allocation"
+    },
+    {
+      "run": 46967551701,
+      "runner": "macos-26",
+      "result": "Cancelled before runner allocation"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15655815195,
+      "name": "macos-diagnostics-x86_64",
+      "sha256": "45c756b1450987808ae33bf4b0a031d77b7033c88fde476afefbd87026aa2a26",
+      "expiresAt": "2026-12-09T21:09:40Z"
+    },
+    {
+      "id": 15655765150,
+      "name": "macos-UNSIGNED-DEVELOPMENT-x86_64",
+      "sha256": "cfa83192ebaab21e2741102769a9f547835e65a49afa9cfd843b7ee11923f61e",
+      "expiresAt": "2026-12-09T21:09:42Z"
+    },
+    {
+      "id": 15654778831,
+      "name": "macos-diagnostics-arm64",
+      "sha256": "e2485041fd4e92f77a4867bd91ba2e716258eb1a66bd31722cacb95b0a882650",
+      "expiresAt": "2026-12-09T21:08:59Z"
+    },
+    {
+      "id": 15653634210,
+      "name": "macos-UNSIGNED-DEVELOPMENT-arm64",
+      "sha256": "9eacb2ae7846dc18fe15c565a44c20b21fcb8feecaf9ecd2d1e654b0de65b52a",
+      "expiresAt": "2026-12-09T21:09:00Z"
+    }
+  ],
+  "independentCrashAndBootDeny": "IMPLEMENTED_OS_PER_APP_PROFILE_NATIVE_TEST_PENDING",
+  "dnsEnforcement": "IMPLEMENTED_NUMERIC_VPN_BOUND_FORWARDER_NATIVE_TEST_PENDING",
   "systemExtensionActivation": "NOT_RUN",
   "vpnAndDNSLeakTests": "NOT_RUN",
-  "independentCrashAndBootDeny": "NOT_IMPLEMENTED",
-  "dnsEnforcement": "NOT_IMPLEMENTED",
   "releaseReady": false,
   "windowsInstallationChanged": false
 }

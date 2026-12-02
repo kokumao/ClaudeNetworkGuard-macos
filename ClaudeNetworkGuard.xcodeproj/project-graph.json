@@ -15,6 +15,18 @@
       "sourceTree": "<group>",
       "lastKnownFileType": "sourcecode.swift"
     },
+    "166979D2A504DBB36BA09D6C": {
+      "isa": "PBXFileReference",
+      "path": "Sources/GuardCore/AppCatalog.swift",
+      "sourceTree": "<group>",
+      "lastKnownFileType": "sourcecode.swift"
+    },
+    "BB464A4C6F2147EF023A3071": {
+      "isa": "PBXFileReference",
+      "path": "Sources/GuardCore/DNSWire.swift",
+      "sourceTree": "<group>",
+      "lastKnownFileType": "sourcecode.swift"
+    },
     "B345386D58EEADEF6E41B8F2": {
       "isa": "PBXFileReference",
       "path": "Sources/GuardCore/GuardCore.swift",
@@ -27,21 +39,39 @@
       "sourceTree": "<group>",
       "lastKnownFileType": "sourcecode.swift"
     },
+    "8729FAADAB44CAB35F1BEFA9": {
+      "isa": "PBXFileReference",
+      "path": "Sources/GuardCore/PerAppProfile.swift",
+      "sourceTree": "<group>",
+      "lastKnownFileType": "sourcecode.swift"
+    },
     "56AC82385E073B15B9AE48C1": {
       "isa": "PBXFileReference",
       "path": "Sources/GuardCore/Resources/guard-policy.js",
       "sourceTree": "<group>",
       "lastKnownFileType": "sourcecode.javascript"
     },
-    "A8944306D32707BBF4DE7203": {
+    "DF15B02B5BF982221E1A465B": {
       "isa": "PBXFileReference",
-      "path": "Sources/Proxy/HTTPSProbe.swift",
+      "path": "Sources/Proxy/BoundDNSClient.swift",
       "sourceTree": "<group>",
       "lastKnownFileType": "sourcecode.swift"
     },
-    "7A33E5F3BC75AFABA57EC18B": {
+    "31F606672FBD575B3176D2AF": {
       "isa": "PBXFileReference",
-      "path": "Sources/Proxy/Identity.swift",
+      "path": "Sources/Proxy/DNSUDPRelay.swift",
+      "sourceTree": "<group>",
+      "lastKnownFileType": "sourcecode.swift"
+    },
+    "952BED60F5FDB6C0485A77E9": {
+      "isa": "PBXFileReference",
+      "path": "Sources/Proxy/GuardRelay.swift",
+      "sourceTree": "<group>",
+      "lastKnownFileType": "sourcecode.swift"
+    },
+    "A8944306D32707BBF4DE7203": {
+      "isa": "PBXFileReference",
+      "path": "Sources/Proxy/HTTPSProbe.swift",
       "sourceTree": "<group>",
       "lastKnownFileType": "sourcecode.swift"
     },
@@ -51,15 +81,15 @@
       "sourceTree": "<group>",
       "lastKnownFileType": "sourcecode.swift"
     },
-    "CA896431A1B8A087A1F73DCD": {
+    "CCE0A7077A4FC214A2511BDB": {
       "isa": "PBXFileReference",
-      "path": "Sources/Proxy/TCPRelay.swift",
+      "path": "Sources/Proxy/ManagedAppProxy.swift",
       "sourceTree": "<group>",
       "lastKnownFileType": "sourcecode.swift"
     },
-    "8B8F9668BB3B02537E22F37C": {
+    "CA896431A1B8A087A1F73DCD": {
       "isa": "PBXFileReference",
-      "path": "Sources/Proxy/TransparentProxy.swift",
+      "path": "Sources/Proxy/TCPRelay.swift",
       "sourceTree": "<group>",
       "lastKnownFileType": "sourcecode.swift"
     },
@@ -98,25 +128,29 @@
       "children": [
         "20B3BBB2D2F80CB1EF923022",
         "AF086B9EDF5D21B7535C7202",
+        "166979D2A504DBB36BA09D6C",
+        "BB464A4C6F2147EF023A3071",
         "B345386D58EEADEF6E41B8F2",
         "A60DAEB44B4C6AEAEABC9A34",
+        "8729FAADAB44CAB35F1BEFA9",
         "56AC82385E073B15B9AE48C1",
+        "DF15B02B5BF982221E1A465B",
+        "31F606672FBD575B3176D2AF",
+        "952BED60F5FDB6C0485A77E9",
         "A8944306D32707BBF4DE7203",
-        "7A33E5F3BC75AFABA57EC18B",
         "D7DB1B1EC16DC57F3FFCD6EA",
+        "CCE0A7077A4FC214A2511BDB",
         "CA896431A1B8A087A1F73DCD",
-        "8B8F9668BB3B02537E22F37C",
         "A541525FDD0C6F5927C7054E",
         "6F7199ED7B63CDA338A0FB82",
         "7AB837226546CD8331219C2D",
         "F092A2AEBE0B8E309C3F5287",
         "574F1FCFF88A65ED6B61780B",
         "6C1652E4A56EC51A0C66B746",
-        "C1662C73312867325873A85B",
         "4FE9FF971BBBBAC1969D755A",
+        "C1662C73312867325873A85B",
         "8BD2FC20C69A1E6BAD334CD6",
-        "4B879B7C7393433ECF911DFB",
-        "D1D48ED83307E40FE121554A"
+        "4B879B7C7393433ECF911DFB"
       ]
     },
     "7AB837226546CD8331219C2D": {
@@ -136,8 +170,8 @@
         "CLANG_ENABLE_MODULES": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "1",
-        "MARKETING_VERSION": "0.1.0",
+        "CURRENT_PROJECT_VERSION": "2",
+        "MARKETING_VERSION": "0.2.0",
         "SWIFT_OPTIMIZATION_LEVEL": "-Onone"
       }
     },
@@ -152,8 +186,8 @@
         "CLANG_ENABLE_MODULES": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "1",
-        "MARKETING_VERSION": "0.1.0",
+        "CURRENT_PROJECT_VERSION": "2",
+        "MARKETING_VERSION": "0.2.0",
         "SWIFT_OPTIMIZATION_LEVEL": "-O"
       }
     },
@@ -213,13 +247,21 @@
       "defaultConfigurationIsVisible": 0,
       "defaultConfigurationName": "Release"
     },
+    "1788E6C19C22D393B3B8C107": {
+      "isa": "PBXBuildFile",
+      "fileRef": "DF15B02B5BF982221E1A465B"
+    },
+    "F502D8CE9FD6FF12AE62172C": {
+      "isa": "PBXBuildFile",
+      "fileRef": "31F606672FBD575B3176D2AF"
+    },
+    "63B95DC6E22C0337157F045C": {
+      "isa": "PBXBuildFile",
+      "fileRef": "952BED60F5FDB6C0485A77E9"
+    },
     "7BEBBC84247BAAA7B5DD6F8A": {
       "isa": "PBXBuildFile",
       "fileRef": "A8944306D32707BBF4DE7203"
-    },
-    "3E419505B5D832F054102B99": {
-      "isa": "PBXBuildFile",
-      "fileRef": "7A33E5F3BC75AFABA57EC18B"
     },
     "1AAF71ABB07F75E6D3F33778": {
       "isa": "PBXBuildFile",
@@ -229,13 +271,21 @@
       "isa": "PBXBuildFile",
       "fileRef": "A541525FDD0C6F5927C7054E"
     },
+    "A8E12DC3B9CD8C638AB389F8": {
+      "isa": "PBXBuildFile",
+      "fileRef": "CCE0A7077A4FC214A2511BDB"
+    },
     "63D75688AF7ECEC97EDE8139": {
       "isa": "PBXBuildFile",
       "fileRef": "CA896431A1B8A087A1F73DCD"
     },
-    "361F9295614510C68CA02B99": {
+    "80EB20B31AF7A038409F63E2": {
       "isa": "PBXBuildFile",
-      "fileRef": "8B8F9668BB3B02537E22F37C"
+      "fileRef": "166979D2A504DBB36BA09D6C"
+    },
+    "9E7B6A258DF22DE9BE978D21": {
+      "isa": "PBXBuildFile",
+      "fileRef": "BB464A4C6F2147EF023A3071"
     },
     "1E2C24F8C40520F3E8EC9130": {
       "isa": "PBXBuildFile",
@@ -245,18 +295,27 @@
       "isa": "PBXBuildFile",
       "fileRef": "A60DAEB44B4C6AEAEABC9A34"
     },
+    "46DCDDB2E5227C1C20CCAFD4": {
+      "isa": "PBXBuildFile",
+      "fileRef": "8729FAADAB44CAB35F1BEFA9"
+    },
     "1B053C24AB7A99C8BD6CED68": {
       "isa": "PBXSourcesBuildPhase",
       "buildActionMask": 2147483647,
       "files": [
+        "1788E6C19C22D393B3B8C107",
+        "F502D8CE9FD6FF12AE62172C",
+        "63B95DC6E22C0337157F045C",
         "7BEBBC84247BAAA7B5DD6F8A",
-        "3E419505B5D832F054102B99",
         "1AAF71ABB07F75E6D3F33778",
         "EA8FA60D189E987F7151A696",
+        "A8E12DC3B9CD8C638AB389F8",
         "63D75688AF7ECEC97EDE8139",
-        "361F9295614510C68CA02B99",
+        "80EB20B31AF7A038409F63E2",
+        "9E7B6A258DF22DE9BE978D21",
         "1E2C24F8C40520F3E8EC9130",
-        "AE6B0C2ADEEE9329C94EDD9A"
+        "AE6B0C2ADEEE9329C94EDD9A",
+        "46DCDDB2E5227C1C20CCAFD4"
       ],
       "runOnlyForDeploymentPostprocessing": 0
     },
@@ -293,17 +352,6 @@
       "isa": "PBXBuildFile",
       "fileRef": "6C1652E4A56EC51A0C66B746"
     },
-    "C1662C73312867325873A85B": {
-      "isa": "PBXFileReference",
-      "lastKnownFileType": "wrapper.framework",
-      "name": "Network.framework",
-      "path": "System/Library/Frameworks/Network.framework",
-      "sourceTree": "SDKROOT"
-    },
-    "C93C772BBA19A8A2A2F57BC2": {
-      "isa": "PBXBuildFile",
-      "fileRef": "C1662C73312867325873A85B"
-    },
     "4FE9FF971BBBBAC1969D755A": {
       "isa": "PBXFileReference",
       "lastKnownFileType": "wrapper.framework",
@@ -315,6 +363,17 @@
       "isa": "PBXBuildFile",
       "fileRef": "4FE9FF971BBBBAC1969D755A"
     },
+    "C1662C73312867325873A85B": {
+      "isa": "PBXFileReference",
+      "lastKnownFileType": "wrapper.framework",
+      "name": "Network.framework",
+      "path": "System/Library/Frameworks/Network.framework",
+      "sourceTree": "SDKROOT"
+    },
+    "C93C772BBA19A8A2A2F57BC2": {
+      "isa": "PBXBuildFile",
+      "fileRef": "C1662C73312867325873A85B"
+    },
     "9D31DA63373C09574CC82855": {
       "isa": "PBXFrameworksBuildPhase",
       "buildActionMask": 2147483647,
@@ -322,6 +381,7 @@
         "692911367224299DEEC7BE22",
         "7FF18FCA7EAA2415874D2023",
         "684FE306A3F824662189ED93",
+        "19007773A9DF844E8AFDC005",
         "C93C772BBA19A8A2A2F57BC2",
         "19007773A9DF844E8AFDC005"
       ],
@@ -430,13 +490,21 @@
       "defaultConfigurationIsVisible": 0,
       "defaultConfigurationName": "Release"
     },
+    "9D88D0E6C0079CCEB5AB62FF": {
+      "isa": "PBXBuildFile",
+      "fileRef": "20B3BBB2D2F80CB1EF923022"
+    },
     "AF6C90B9E77EDB523D65E0B0": {
       "isa": "PBXBuildFile",
       "fileRef": "AF086B9EDF5D21B7535C7202"
     },
-    "9D88D0E6C0079CCEB5AB62FF": {
+    "E78E0456ED9A3671CB29720C": {
       "isa": "PBXBuildFile",
-      "fileRef": "20B3BBB2D2F80CB1EF923022"
+      "fileRef": "166979D2A504DBB36BA09D6C"
+    },
+    "40F0A7EE6FC8D7C819D0B859": {
+      "isa": "PBXBuildFile",
+      "fileRef": "BB464A4C6F2147EF023A3071"
     },
     "B91BB9B36F68FF0663F5C59B": {
       "isa": "PBXBuildFile",
@@ -446,14 +514,21 @@
       "isa": "PBXBuildFile",
       "fileRef": "A60DAEB44B4C6AEAEABC9A34"
     },
+    "62C4490B9EAC527624914F32": {
+      "isa": "PBXBuildFile",
+      "fileRef": "8729FAADAB44CAB35F1BEFA9"
+    },
     "17655138DE091C505416ABEA": {
       "isa": "PBXSourcesBuildPhase",
       "buildActionMask": 2147483647,
       "files": [
-        "AF6C90B9E77EDB523D65E0B0",
         "9D88D0E6C0079CCEB5AB62FF",
+        "AF6C90B9E77EDB523D65E0B0",
+        "E78E0456ED9A3671CB29720C",
+        "40F0A7EE6FC8D7C819D0B859",
         "B91BB9B36F68FF0663F5C59B",
-        "F1404F1FC86C78145EB61488"
+        "F1404F1FC86C78145EB61488",
+        "62C4490B9EAC527624914F32"
       ],
       "runOnlyForDeploymentPostprocessing": 0
     },
@@ -468,6 +543,10 @@
     "C6EC5F22E207665CDCECB7B9": {
       "isa": "PBXBuildFile",
       "fileRef": "6C1652E4A56EC51A0C66B746"
+    },
+    "154A66FA07EB9BCBFC2442C6": {
+      "isa": "PBXBuildFile",
+      "fileRef": "4FE9FF971BBBBAC1969D755A"
     },
     "8BD2FC20C69A1E6BAD334CD6": {
       "isa": "PBXFileReference",
@@ -491,17 +570,6 @@
       "isa": "PBXBuildFile",
       "fileRef": "4B879B7C7393433ECF911DFB"
     },
-    "D1D48ED83307E40FE121554A": {
-      "isa": "PBXFileReference",
-      "lastKnownFileType": "wrapper.framework",
-      "name": "ServiceManagement.framework",
-      "path": "System/Library/Frameworks/ServiceManagement.framework",
-      "sourceTree": "SDKROOT"
-    },
-    "534F2684DFBE42FD4792394A": {
-      "isa": "PBXBuildFile",
-      "fileRef": "D1D48ED83307E40FE121554A"
-    },
     "1B85B821D2F93F337F70D49F": {
       "isa": "PBXFrameworksBuildPhase",
       "buildActionMask": 2147483647,
@@ -509,9 +577,9 @@
         "D8D7D2C1BD62CD942E24DB98",
         "5D30CE0CB5F1776FE020F503",
         "C6EC5F22E207665CDCECB7B9",
+        "154A66FA07EB9BCBFC2442C6",
         "3D73EC974BF8C8D2DC571D33",
-        "783BA4AE20A592F3EE1BE3E1",
-        "534F2684DFBE42FD4792394A"
+        "783BA4AE20A592F3EE1BE3E1"
       ],
       "runOnlyForDeploymentPostprocessing": 0
     },

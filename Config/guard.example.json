@@ -1,5 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
+  "routingMode": "per-app",
+  "dnsServerIPv4": "1.1.1.1",
   "interfaceName": "utun7",
   "expectedPublicIP": "",
   "leaseSeconds": 15,

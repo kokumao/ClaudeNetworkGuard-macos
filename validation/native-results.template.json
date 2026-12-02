@@ -4,16 +4,61 @@
   "sourceSha256": "",
   "platforms": [],
   "gates": {
-    "signed_build_and_activation": {"status": "NOT_RUN", "evidence": ""},
-    "protected_process_coverage": {"status": "NOT_RUN", "evidence": ""},
-    "vpn_drop_existing_flows": {"status": "NOT_RUN", "evidence": ""},
-    "no_physical_fallback_ipv4_ipv6": {"status": "NOT_RUN", "evidence": ""},
-    "dns_no_leak": {"status": "NOT_RUN", "evidence": ""},
-    "provider_crash_independent_barrier": {"status": "NOT_RUN", "evidence": ""},
-    "boot_before_login": {"status": "NOT_RUN", "evidence": ""},
-    "sleep_wake_reconnect": {"status": "NOT_RUN", "evidence": ""},
-    "ip_country_probe_failures": {"status": "NOT_RUN", "evidence": ""},
-    "loopback_udp_and_identity": {"status": "NOT_RUN", "evidence": ""},
-    "coexistence_and_removal": {"status": "NOT_RUN", "evidence": ""}
+    "persistent_system_profile_and_tools": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "dns_bootstrap_and_hostname_resolution": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "signed_build_and_activation": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "protected_process_coverage": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "vpn_drop_existing_flows": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "no_physical_fallback_ipv4_ipv6": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "dns_no_leak": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "provider_crash_independent_barrier": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "boot_before_login": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "sleep_wake_reconnect": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "ip_country_probe_failures": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "loopback_udp_and_identity": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "coexistence_and_removal": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "native_swift_tests_on_arm64": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    }
   }
 }
