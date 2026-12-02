@@ -1,0 +1,36 @@
+{
+  "generatedAtUTC": "2026-12-02T18:34:43.229815+00:00",
+  "executionPlatform": "win32",
+  "checks": {
+    "policy": {
+      "status": "PASS",
+      "exitCode": 0,
+      "tests": 74,
+      "pass": 74,
+      "fail": 0,
+      "skipped": 0
+    },
+    "project": {
+      "status": "PASS",
+      "exitCode": 0
+    },
+    "releaseGate": {
+      "status": "PASS",
+      "exitCode": 1,
+      "meaning": "Correctly rejected the untested native template; this is NOT release approval"
+    }
+  },
+  "swiftCompilation": "NOT_RUN",
+  "xcodeBuild": "NOT_RUN",
+  "swiftXCTest": "NOT_RUN",
+  "ciExecution": "NOT_RUN",
+  "systemExtensionActivation": "NOT_RUN",
+  "nativeLeakTests": "NOT_RUN",
+  "releaseReady": false,
+  "knownOpenRequirements": [
+    "Independent deny when provider is stopped or crashes",
+    "Before-login traffic barrier",
+    "DNS path enforcement",
+    "Full native flow/process/loopback coverage"
+  ]
+}

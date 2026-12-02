@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "interfaceName": "utun7",
+  "expectedPublicIP": "",
+  "leaseSeconds": 15,
+  "probeSeconds": 5,
+  "countryMaxAgeSeconds": 300
+}

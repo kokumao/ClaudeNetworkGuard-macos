@@ -1,0 +1,71 @@
+name: macOS source and unsigned build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  macos:
+    name: ${{ matrix.arch }} build and policy tests
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Record actual environment
+        run: |
+          mkdir -p build
+          sw_vers > build/environment.txt
+          xcodebuild -version >> build/environment.txt
+          swift --version >> build/environment.txt
+          node --version >> build/environment.txt
+          uname -m >> build/environment.txt
+      - name: Test production policy without network access
+        run: node --test Tests/policy.test.cjs
+      - name: Generate and validate project structure
+        run: |
+          python3 scripts/generate_project.py
+          python3 scripts/validate_project.py
+          plutil -lint ClaudeNetworkGuard.xcodeproj/project.pbxproj
+          xcodebuild -list -json -project ClaudeNetworkGuard.xcodeproj > build/xcode-targets.json
+      - name: Run actual Swift and JavaScriptCore tests
+        run: swift test --parallel
+      - name: Compile app and embedded system extension without signing
+        run: >-
+          xcodebuild
+          -project ClaudeNetworkGuard.xcodeproj
+          -scheme ClaudeNetworkGuard
+          -configuration Release
+          -derivedDataPath build/DerivedData
+          CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+          ARCHS=${{ matrix.arch }}
+          build
+      - name: Validate built bundle
+        run: python3 scripts/validate_bundle.py build/DerivedData/Build/Products/Release/ClaudeNetworkGuard.app
+      - name: Package unsigned development artifact
+        run: |
+          ditto -c -k --keepParent build/DerivedData/Build/Products/Release/ClaudeNetworkGuard.app build/ClaudeNetworkGuard-UNSIGNED-${{ matrix.arch }}.zip
+          printf '%s\n' 'UNSIGNED DEVELOPMENT BUILD. Cannot activate this system extension. Native leak tests NOT RUN. See docs/NATIVE-TESTS.md.' > build/ARTIFACT-STATUS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: macos-UNSIGNED-DEVELOPMENT-${{ matrix.arch }}
+          path: |
+            build/ClaudeNetworkGuard-UNSIGNED-*.zip
+            build/ARTIFACT-STATUS.txt
+            build/environment.txt
+            build/xcode-targets.json
+          if-no-files-found: error
+          retention-days: 7

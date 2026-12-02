@@ -1,0 +1,19 @@
+{
+  "requestedScope": "Prepare a separate macOS source project and CI for later connection; no Mac, GitHub repository or signing account currently available",
+  "sourcePreparation": "COMPLETE",
+  "localPolicyTestsPassed": 74,
+  "projectStructureValidation": "PASS",
+  "macOSCompilation": "NOT_RUN",
+  "githubActionsExecution": "NOT_RUN",
+  "systemExtensionActivation": "NOT_RUN",
+  "nativeNetworkTests": "NOT_RUN",
+  "productionProtectionReady": false,
+  "mustResolveBeforeProduction": [
+    "Independent deny during provider death or stop",
+    "Protection before login and extension startup",
+    "DNS enforcement",
+    "Native traffic coverage and lifecycle tests on Intel and Apple Silicon"
+  ],
+  "windowsInstallationChanged": false,
+  "nextStep": "Connect source to GitHub Actions for first native compile; then obtain a signed controlled Mac test environment. See README.md and docs/NATIVE-TESTS.md."
+}

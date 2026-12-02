@@ -1,0 +1,8 @@
+{
+  "name": "claude-network-guard-macos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Development source for a VPN-bound macOS transparent proxy",
+  "scripts": { "test": "node --test Tests/policy.test.cjs" },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,7 @@
+// Copy to Config/Signing.xcconfig on a Mac with your Apple Developer team.
+// Register BOTH bundle IDs with the Network Extensions capability in that team.
+CNG_BUNDLE_PREFIX = com.yourcompany
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+CODE_SIGN_STYLE = Automatic
+// For direct distribution, select Developer ID Application and its profiles in Xcode.
+// Do not commit credentials, private keys or provisioning profiles.

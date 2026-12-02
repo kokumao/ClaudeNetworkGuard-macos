@@ -1,0 +1,577 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = 1;
+	"classes" = {
+	};
+	"objectVersion" = 56;
+	"objects" = {
+		"20B3BBB2D2F80CB1EF923022" = {
+			"isa" = "PBXFileReference";
+			"path" = "Sources/App/AppDelegate.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"AF086B9EDF5D21B7535C7202" = {
+			"isa" = "PBXFileReference";
+			"path" = "Sources/App/main.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"B345386D58EEADEF6E41B8F2" = {
+			"isa" = "PBXFileReference";
+			"path" = "Sources/GuardCore/GuardCore.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"A60DAEB44B4C6AEAEABC9A34" = {
+			"isa" = "PBXFileReference";
+			"path" = "Sources/GuardCore/HTTPResponse.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"56AC82385E073B15B9AE48C1" = {
+			"isa" = "PBXFileReference";
+			"path" = "Sources/GuardCore/Resources/guard-policy.js";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.javascript";
+		};
+		"A8944306D32707BBF4DE7203" = {
+			"isa" = "PBXFileReference";
+			"path" = "Sources/Proxy/HTTPSProbe.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"7A33E5F3BC75AFABA57EC18B" = {
+			"isa" = "PBXFileReference";
+			"path" = "Sources/Proxy/Identity.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"D7DB1B1EC16DC57F3FFCD6EA" = {
+			"isa" = "PBXFileReference";
+			"path" = "Sources/Proxy/Interfaces.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"CA896431A1B8A087A1F73DCD" = {
+			"isa" = "PBXFileReference";
+			"path" = "Sources/Proxy/TCPRelay.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"8B8F9668BB3B02537E22F37C" = {
+			"isa" = "PBXFileReference";
+			"path" = "Sources/Proxy/TransparentProxy.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"A541525FDD0C6F5927C7054E" = {
+			"isa" = "PBXFileReference";
+			"path" = "Sources/Proxy/main.swift";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "sourcecode.swift";
+		};
+		"81F31879437340D5CD6ED968" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"path" = "ClaudeNetworkGuard.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+			"includeInIndex" = 0;
+		};
+		"7830C48559232B88156D0946" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.system-extension";
+			"path" = "$(CNG_BUNDLE_PREFIX).ClaudeNetworkGuard.Proxy.systemextension";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+			"includeInIndex" = 0;
+		};
+		"6F7199ED7B63CDA338A0FB82" = {
+			"isa" = "PBXGroup";
+			"name" = "Products";
+			"sourceTree" = "<group>";
+			"children" = (
+				"81F31879437340D5CD6ED968",
+				"7830C48559232B88156D0946",
+			);
+		};
+		"CC5D242D023A9271190EA7C6" = {
+			"isa" = "PBXGroup";
+			"sourceTree" = "<group>";
+			"children" = (
+				"20B3BBB2D2F80CB1EF923022",
+				"AF086B9EDF5D21B7535C7202",
+				"B345386D58EEADEF6E41B8F2",
+				"A60DAEB44B4C6AEAEABC9A34",
+				"56AC82385E073B15B9AE48C1",
+				"A8944306D32707BBF4DE7203",
+				"7A33E5F3BC75AFABA57EC18B",
+				"D7DB1B1EC16DC57F3FFCD6EA",
+				"CA896431A1B8A087A1F73DCD",
+				"8B8F9668BB3B02537E22F37C",
+				"A541525FDD0C6F5927C7054E",
+				"6F7199ED7B63CDA338A0FB82",
+				"7AB837226546CD8331219C2D",
+				"F092A2AEBE0B8E309C3F5287",
+				"574F1FCFF88A65ED6B61780B",
+				"6C1652E4A56EC51A0C66B746",
+				"C1662C73312867325873A85B",
+				"4FE9FF971BBBBAC1969D755A",
+				"8BD2FC20C69A1E6BAD334CD6",
+				"4B879B7C7393433ECF911DFB",
+				"D1D48ED83307E40FE121554A",
+			);
+		};
+		"7AB837226546CD8331219C2D" = {
+			"isa" = "PBXFileReference";
+			"path" = "Config/Base.xcconfig";
+			"sourceTree" = "<group>";
+			"lastKnownFileType" = "text.xcconfig";
+		};
+		"2B23A31EEC75B029432F2445" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"baseConfigurationReference" = "7AB837226546CD8331219C2D";
+			"buildSettings" = {
+				"MACOSX_DEPLOYMENT_TARGET" = "13.0";
+				"SDKROOT" = "macosx";
+				"SWIFT_VERSION" = "5.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "0.1.0";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+			};
+		};
+		"07CA1E69F6068DEA30A4DA6B" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"baseConfigurationReference" = "7AB837226546CD8331219C2D";
+			"buildSettings" = {
+				"MACOSX_DEPLOYMENT_TARGET" = "13.0";
+				"SDKROOT" = "macosx";
+				"SWIFT_VERSION" = "5.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"ENABLE_HARDENED_RUNTIME" = "YES";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "0.1.0";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+			};
+		};
+		"F905B102B4F13BD6617D8EB3" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"2B23A31EEC75B029432F2445",
+				"07CA1E69F6068DEA30A4DA6B",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"5B8F763F4A38AC82E0FDE0E6" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"baseConfigurationReference" = "7AB837226546CD8331219C2D";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(CNG_BUNDLE_PREFIX).ClaudeNetworkGuard.Proxy";
+				"PRODUCT_MODULE_NAME" = "ClaudeNetworkGuardProxy";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(CNG_BUNDLE_PREFIX).ClaudeNetworkGuard.Proxy";
+				"INFOPLIST_FILE" = "Config/Proxy-Info.plist";
+				"CODE_SIGN_ENTITLEMENTS" = "Config/Proxy.entitlements";
+				"SKIP_INSTALL" = "YES";
+				"INSTALL_PATH" = "$(LOCAL_LIBRARY_DIR)/SystemExtensions";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+			};
+		};
+		"715A55A175EEA6A98D659E72" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"baseConfigurationReference" = "7AB837226546CD8331219C2D";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "$(CNG_BUNDLE_PREFIX).ClaudeNetworkGuard.Proxy";
+				"PRODUCT_MODULE_NAME" = "ClaudeNetworkGuardProxy";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(CNG_BUNDLE_PREFIX).ClaudeNetworkGuard.Proxy";
+				"INFOPLIST_FILE" = "Config/Proxy-Info.plist";
+				"CODE_SIGN_ENTITLEMENTS" = "Config/Proxy.entitlements";
+				"SKIP_INSTALL" = "YES";
+				"INSTALL_PATH" = "$(LOCAL_LIBRARY_DIR)/SystemExtensions";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+			};
+		};
+		"78E853A82C7C04F9749EB36B" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"5B8F763F4A38AC82E0FDE0E6",
+				"715A55A175EEA6A98D659E72",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"7BEBBC84247BAAA7B5DD6F8A" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A8944306D32707BBF4DE7203";
+		};
+		"3E419505B5D832F054102B99" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "7A33E5F3BC75AFABA57EC18B";
+		};
+		"1AAF71ABB07F75E6D3F33778" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "D7DB1B1EC16DC57F3FFCD6EA";
+		};
+		"EA8FA60D189E987F7151A696" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A541525FDD0C6F5927C7054E";
+		};
+		"63D75688AF7ECEC97EDE8139" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "CA896431A1B8A087A1F73DCD";
+		};
+		"361F9295614510C68CA02B99" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "8B8F9668BB3B02537E22F37C";
+		};
+		"1E2C24F8C40520F3E8EC9130" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "B345386D58EEADEF6E41B8F2";
+		};
+		"AE6B0C2ADEEE9329C94EDD9A" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A60DAEB44B4C6AEAEABC9A34";
+		};
+		"1B053C24AB7A99C8BD6CED68" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"7BEBBC84247BAAA7B5DD6F8A",
+				"3E419505B5D832F054102B99",
+				"1AAF71ABB07F75E6D3F33778",
+				"EA8FA60D189E987F7151A696",
+				"63D75688AF7ECEC97EDE8139",
+				"361F9295614510C68CA02B99",
+				"1E2C24F8C40520F3E8EC9130",
+				"AE6B0C2ADEEE9329C94EDD9A",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"F092A2AEBE0B8E309C3F5287" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "wrapper.framework";
+			"name" = "Foundation.framework";
+			"path" = "System/Library/Frameworks/Foundation.framework";
+			"sourceTree" = "SDKROOT";
+		};
+		"692911367224299DEEC7BE22" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F092A2AEBE0B8E309C3F5287";
+		};
+		"574F1FCFF88A65ED6B61780B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "wrapper.framework";
+			"name" = "NetworkExtension.framework";
+			"path" = "System/Library/Frameworks/NetworkExtension.framework";
+			"sourceTree" = "SDKROOT";
+		};
+		"7FF18FCA7EAA2415874D2023" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "574F1FCFF88A65ED6B61780B";
+		};
+		"6C1652E4A56EC51A0C66B746" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "wrapper.framework";
+			"name" = "JavaScriptCore.framework";
+			"path" = "System/Library/Frameworks/JavaScriptCore.framework";
+			"sourceTree" = "SDKROOT";
+		};
+		"684FE306A3F824662189ED93" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "6C1652E4A56EC51A0C66B746";
+		};
+		"C1662C73312867325873A85B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "wrapper.framework";
+			"name" = "Network.framework";
+			"path" = "System/Library/Frameworks/Network.framework";
+			"sourceTree" = "SDKROOT";
+		};
+		"C93C772BBA19A8A2A2F57BC2" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "C1662C73312867325873A85B";
+		};
+		"4FE9FF971BBBBAC1969D755A" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "wrapper.framework";
+			"name" = "Security.framework";
+			"path" = "System/Library/Frameworks/Security.framework";
+			"sourceTree" = "SDKROOT";
+		};
+		"19007773A9DF844E8AFDC005" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "4FE9FF971BBBBAC1969D755A";
+		};
+		"9D31DA63373C09574CC82855" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"692911367224299DEEC7BE22",
+				"7FF18FCA7EAA2415874D2023",
+				"684FE306A3F824662189ED93",
+				"C93C772BBA19A8A2A2F57BC2",
+				"19007773A9DF844E8AFDC005",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"C45B585B85CF3D024D3381D6" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "56AC82385E073B15B9AE48C1";
+		};
+		"32AD1E1F073AAFD09C184EB0" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"C45B585B85CF3D024D3381D6",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"A67367152F11B041CA835FA3" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "ClaudeNetworkGuardProxy";
+			"productName" = "ClaudeNetworkGuardProxy";
+			"productType" = "com.apple.product-type.system-extension";
+			"productReference" = "7830C48559232B88156D0946";
+			"buildConfigurationList" = "78E853A82C7C04F9749EB36B";
+			"dependencies" = (
+			);
+			"buildRules" = (
+			);
+			"buildPhases" = (
+				"1B053C24AB7A99C8BD6CED68",
+				"9D31DA63373C09574CC82855",
+				"32AD1E1F073AAFD09C184EB0",
+			);
+		};
+		"764CF0BEA132989CEFF19F0E" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "244210E48437B6556980A702";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "A67367152F11B041CA835FA3";
+			"remoteInfo" = "ClaudeNetworkGuardProxy";
+		};
+		"D5BA2C7BC3978D325751C2CD" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "A67367152F11B041CA835FA3";
+			"targetProxy" = "764CF0BEA132989CEFF19F0E";
+		};
+		"35DD8512937B6C27181EC6BA" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "7830C48559232B88156D0946";
+			"settings" = {
+				"ATTRIBUTES" = (
+					"CodeSignOnCopy",
+					"RemoveHeadersOnCopy",
+				);
+			};
+		};
+		"8336626A588BFF7E48225BCB" = {
+			"isa" = "PBXCopyFilesBuildPhase";
+			"name" = "Embed System Extension";
+			"buildActionMask" = 2147483647;
+			"dstPath" = "$(CONTENTS_FOLDER_PATH)/Library/SystemExtensions";
+			"dstSubfolderSpec" = 16;
+			"files" = (
+				"35DD8512937B6C27181EC6BA",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"AA9B1D3BE1353EBD76471D11" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"baseConfigurationReference" = "7AB837226546CD8331219C2D";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "ClaudeNetworkGuard";
+				"PRODUCT_MODULE_NAME" = "ClaudeNetworkGuard";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(CNG_BUNDLE_PREFIX).ClaudeNetworkGuard";
+				"INFOPLIST_FILE" = "Config/App-Info.plist";
+				"CODE_SIGN_ENTITLEMENTS" = "Config/App.entitlements";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+			};
+		};
+		"1E2E67F111F111E446D58E6C" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"baseConfigurationReference" = "7AB837226546CD8331219C2D";
+			"buildSettings" = {
+				"PRODUCT_NAME" = "ClaudeNetworkGuard";
+				"PRODUCT_MODULE_NAME" = "ClaudeNetworkGuard";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(CNG_BUNDLE_PREFIX).ClaudeNetworkGuard";
+				"INFOPLIST_FILE" = "Config/App-Info.plist";
+				"CODE_SIGN_ENTITLEMENTS" = "Config/App.entitlements";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+			};
+		};
+		"900621C63942CF97857E701F" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"AA9B1D3BE1353EBD76471D11",
+				"1E2E67F111F111E446D58E6C",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"AF6C90B9E77EDB523D65E0B0" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "AF086B9EDF5D21B7535C7202";
+		};
+		"9D88D0E6C0079CCEB5AB62FF" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "20B3BBB2D2F80CB1EF923022";
+		};
+		"B91BB9B36F68FF0663F5C59B" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "B345386D58EEADEF6E41B8F2";
+		};
+		"F1404F1FC86C78145EB61488" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A60DAEB44B4C6AEAEABC9A34";
+		};
+		"17655138DE091C505416ABEA" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"AF6C90B9E77EDB523D65E0B0",
+				"9D88D0E6C0079CCEB5AB62FF",
+				"B91BB9B36F68FF0663F5C59B",
+				"F1404F1FC86C78145EB61488",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"D8D7D2C1BD62CD942E24DB98" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "F092A2AEBE0B8E309C3F5287";
+		};
+		"5D30CE0CB5F1776FE020F503" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "574F1FCFF88A65ED6B61780B";
+		};
+		"C6EC5F22E207665CDCECB7B9" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "6C1652E4A56EC51A0C66B746";
+		};
+		"8BD2FC20C69A1E6BAD334CD6" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "wrapper.framework";
+			"name" = "AppKit.framework";
+			"path" = "System/Library/Frameworks/AppKit.framework";
+			"sourceTree" = "SDKROOT";
+		};
+		"3D73EC974BF8C8D2DC571D33" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "8BD2FC20C69A1E6BAD334CD6";
+		};
+		"4B879B7C7393433ECF911DFB" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "wrapper.framework";
+			"name" = "SystemExtensions.framework";
+			"path" = "System/Library/Frameworks/SystemExtensions.framework";
+			"sourceTree" = "SDKROOT";
+		};
+		"783BA4AE20A592F3EE1BE3E1" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "4B879B7C7393433ECF911DFB";
+		};
+		"D1D48ED83307E40FE121554A" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "wrapper.framework";
+			"name" = "ServiceManagement.framework";
+			"path" = "System/Library/Frameworks/ServiceManagement.framework";
+			"sourceTree" = "SDKROOT";
+		};
+		"534F2684DFBE42FD4792394A" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "D1D48ED83307E40FE121554A";
+		};
+		"1B85B821D2F93F337F70D49F" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"D8D7D2C1BD62CD942E24DB98",
+				"5D30CE0CB5F1776FE020F503",
+				"C6EC5F22E207665CDCECB7B9",
+				"3D73EC974BF8C8D2DC571D33",
+				"783BA4AE20A592F3EE1BE3E1",
+				"534F2684DFBE42FD4792394A",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"E64574E38AF7187C04D56960" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "56AC82385E073B15B9AE48C1";
+		};
+		"D18FD5E61A9286359343951E" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"E64574E38AF7187C04D56960",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"8C1A045E96B998B40533C7FF" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "ClaudeNetworkGuard";
+			"productName" = "ClaudeNetworkGuard";
+			"productType" = "com.apple.product-type.application";
+			"productReference" = "81F31879437340D5CD6ED968";
+			"buildConfigurationList" = "900621C63942CF97857E701F";
+			"dependencies" = (
+				"D5BA2C7BC3978D325751C2CD",
+			);
+			"buildRules" = (
+			);
+			"buildPhases" = (
+				"17655138DE091C505416ABEA",
+				"1B85B821D2F93F337F70D49F",
+				"D18FD5E61A9286359343951E",
+				"8336626A588BFF7E48225BCB",
+			);
+		};
+		"244210E48437B6556980A702" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"LastUpgradeCheck" = "1600";
+				"BuildIndependentTargetsInParallel" = "YES";
+			};
+			"buildConfigurationList" = "F905B102B4F13BD6617D8EB3";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "en";
+			"knownRegions" = (
+				"en",
+				"Base",
+			);
+			"mainGroup" = "CC5D242D023A9271190EA7C6";
+			"productRefGroup" = "6F7199ED7B63CDA338A0FB82";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = (
+				"8C1A045E96B998B40533C7FF",
+				"A67367152F11B041CA835FA3",
+			);
+		};
+	};
+	"rootObject" = "244210E48437B6556980A702";
+}

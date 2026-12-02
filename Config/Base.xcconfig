@@ -1,0 +1,3 @@
+// Unsigned CI needs no Apple account. Local signing overrides are deliberately untracked.
+CNG_BUNDLE_PREFIX = org.example
+#include? "Signing.xcconfig"
